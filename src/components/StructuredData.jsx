@@ -1,3 +1,23 @@
+export const SITE_URL = 'https://alex-sparks.com'
+export const PERSON_ID = `${SITE_URL}/#person`
+export const WEBSITE_ID = `${SITE_URL}/#website`
+
+export const OG_IMAGE = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'Alex Sparks - Founder & Autonomous Problem Solver',
+}
+
+export const SOCIAL_PROFILES = [
+  'https://x.com/AlexOmniLocal',
+  'https://www.facebook.com/alex.sparks.96558',
+  'https://github.com/Sparks727/',
+  'https://www.linkedin.com/in/alex-sparks-%F0%9F%9A%80-41966a247/',
+  'https://steamcommunity.com/id/Sparks_up/',
+  'https://cursor.com/@sparks',
+]
+
 export function StructuredData({ data }) {
   return (
     <script
@@ -7,104 +27,108 @@ export function StructuredData({ data }) {
   )
 }
 
-export function PersonSchema() {
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Alex Sparks",
-    "url": "https://alex-sparks.com",
-    "image": "https://alex-sparks.com/images/portrait.JPG",
-    "sameAs": [
-      "https://x.com/AlexOmniLocal",
-      "https://www.facebook.com/alex.sparks.96558",
-      "https://github.com/Sparks727/",
-      "https://www.linkedin.com/in/alex-sparks-%F0%9F%9A%80-41966a247/",
-      "https://steamcommunity.com/id/Sparks_up/",
-      "https://cursor.com/@sparks"
+// Site-wide entity graph: one Person (Alex Sparks) and the WebSite he owns.
+// Every other page references the Person by @id so search engines treat
+// alex-sparks.com as the canonical source of truth for "Alex Sparks".
+export function SiteSchema() {
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: 'Alex Sparks',
+        url: SITE_URL,
+        image: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/alex-sparks.jpg`,
+          caption: 'Alex Sparks',
+        },
+        jobTitle: 'Founder & Autonomous Problem Solver',
+        description:
+          'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniLocal, based in Clearwater, Florida.',
+        worksFor: {
+          '@type': 'Organization',
+          name: 'OmniLocal',
+          url: 'https://www.omnilocal.com/',
+        },
+        homeLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Clearwater',
+            addressRegion: 'FL',
+            addressCountry: 'US',
+          },
+        },
+        knowsAbout: [
+          'Web Development',
+          'Next.js',
+          'React',
+          'Local SEO',
+          'Google Business Profile',
+          'Digital Marketing',
+          'Business Software',
+          'Entrepreneurship',
+        ],
+        sameAs: SOCIAL_PROFILES,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: SITE_URL,
+        name: 'Alex Sparks',
+        alternateName: ['alex-sparks.com', 'Alex Sparks Portfolio'],
+        inLanguage: 'en-US',
+        publisher: { '@id': PERSON_ID },
+        author: { '@id': PERSON_ID },
+      },
     ],
-    "jobTitle": "Autonomous Problem Solver, Web Developer, and Founder",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "OmniLocal"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Clearwater",
-      "addressRegion": "FL",
-      "addressCountry": "US"
-    },
-    "knowsAbout": [
-      "Web Development",
-      "Local SEO",
-      "Digital Marketing",
-      "Business Software",
-      "Entrepreneurship"
-    ],
-    "description": "Alex Sparks is an autonomous problem solver, web developer, and the founder of OmniLocal."
   }
 
-  return <StructuredData data={personSchema} />
+  return <StructuredData data={graph} />
 }
 
-export function LocalBusinessSchema() {
-  const businessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Alex Sparks - Autonomous Problem Solver, Web Developer, and Founder of OmniLocal",
-    "image": "https://alex-sparks.com/images/portrait.JPG",
-    "@id": "https://alex-sparks.com",
-    "url": "https://alex-sparks.com",
-    "telephone": "",
-    "priceRange": "",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Clearwater",
-      "addressRegion": "FL",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 27.9659,
-      "longitude": -82.8001
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
-      ]
-    },
-    "sameAs": [
-      "https://x.com/AlexOmniLocal",
-      "https://www.facebook.com/alex.sparks.96558",
-      "https://github.com/Sparks727/",
-      "https://www.linkedin.com/in/alex-sparks-%F0%9F%9A%80-41966a247/"
-    ]
+// The /about page is Alex's profile page; this is the signal Google uses
+// for person-name queries.
+export function ProfilePageSchema() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${SITE_URL}/about#profilepage`,
+    url: `${SITE_URL}/about`,
+    name: 'About Alex Sparks',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
   }
 
-  return <StructuredData data={businessSchema} />
+  return <StructuredData data={data} />
 }
 
-export function OrganizationSchema() {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Alex Sparks",
-    "url": "https://alex-sparks.com",
-    "logo": "https://alex-sparks.com/images/avatar.png",
-    "sameAs": [
-      "https://x.com/AlexOmniLocal",
-      "https://www.facebook.com/alex.sparks.96558",
-      "https://github.com/Sparks727/",
-      "https://www.linkedin.com/in/alex-sparks-%F0%9F%9A%80-41966a247/",
-      "https://steamcommunity.com/id/Sparks_up/",
-      "https://cursor.com/@sparks"
-    ]
+export function PortfolioSchema({ projects }) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/profilo#portfolio`,
+    url: `${SITE_URL}/profilo`,
+    name: 'Alex Sparks Portfolio',
+    isPartOf: { '@id': WEBSITE_ID },
+    author: { '@id': PERSON_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: projects.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name: project.name,
+          description: project.description,
+          url: project.link.href,
+          creator: { '@id': PERSON_ID },
+        },
+      })),
+    },
   }
 
-  return <StructuredData data={organizationSchema} />
+  return <StructuredData data={data} />
 }
-

@@ -66,8 +66,9 @@ function LinkIcon(props) {
 }
 
 export const metadata = {
-  title: 'Tech Stack - Alex Sparks',
-  description: 'The technology stack powering my website and projects.',
+  title: 'Tech Stack',
+  description: 'The technology stack Alex Sparks uses to build his website and portfolio projects: React, Next.js, Vercel, and more.',
+  alternates: { canonical: '/tech-stack' },
 }
 
 export default function TechStack() {
