@@ -29,7 +29,8 @@ import image2 from '@/images/photos/image-2.jpg'
 import image3 from '@/images/photos/image-3.jpg'
 import image4 from '@/images/photos/image-4.jpg'
 import image5 from '@/images/photos/image-5.jpg'
-import { formatDate } from '@/lib/formatDate'
+import { ProjectCard } from '@/components/ProjectCard'
+import { featuredProjects, projects } from '@/data/projects'
 
 function MailIcon(props) {
   return (
@@ -192,7 +193,7 @@ function Resume() {
           href="/profilo"
           className="inline-flex items-center gap-2 text-sm font-medium text-teal-600 hover:text-teal-700 dark:text-teal-300 dark:hover:text-teal-200"
         >
-          View full profilo
+          View full portfolio
           <ArrowDownIcon className="h-4 w-4 rotate-[-135deg]" />
         </Link>
       </div>
@@ -297,6 +298,43 @@ function TechStackPreview() {
   )
 }
 
+function FeaturedWork() {
+  return (
+    <Container className="mt-24 md:mt-28">
+      <section aria-labelledby="featured-work-heading">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2
+              id="featured-work-heading"
+              className="text-2xl font-bold tracking-tight text-zinc-800 sm:text-3xl dark:text-zinc-100"
+            >
+              Featured work from Alex Sparks&apos; portfolio
+            </h2>
+            <p className="mt-4 text-base text-zinc-600 dark:text-zinc-400">
+              Products I&apos;ve founded and sites I&apos;ve built for real businesses.
+            </p>
+          </div>
+          <Link
+            href="/profilo"
+            className="inline-flex items-center gap-2 text-sm font-medium text-teal-600 hover:text-teal-700 dark:text-teal-300 dark:hover:text-teal-200"
+          >
+            See all {projects.length} projects
+            <ArrowDownIcon className="h-4 w-4 rotate-[-135deg]" />
+          </Link>
+        </div>
+        <ul
+          role="list"
+          className="mt-12 grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.name} project={project} headingLevel="h3" />
+          ))}
+        </ul>
+      </section>
+    </Container>
+  )
+}
+
 export default async function Home() {
   return (
     <>
@@ -304,11 +342,15 @@ export default async function Home() {
       <Container className="mt-9">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            Founder & Autonomous Problem Solver.
+            Alex Sparks.
+            <span className="block text-zinc-500 dark:text-zinc-400">
+              Founder & Autonomous Problem Solver.
+            </span>
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            <Link href="/about" className="font-medium text-zinc-900 underline decoration-teal-500 underline-offset-2 transition hover:text-teal-500 dark:text-zinc-100 dark:hover:text-teal-400">Alex Sparks</Link> is an autonomous problem solver, web developer, and the founder of OmniLocal, based in Clearwater, FL, serving businesses throughout Florida.
+            I&apos;m <Link href="/about" className="font-medium text-zinc-900 underline decoration-teal-500 underline-offset-2 transition hover:text-teal-500 dark:text-zinc-100 dark:hover:text-teal-400">Alex Sparks</Link>, an autonomous problem solver, web developer, and the founder of OmniLocal, based in Clearwater, FL, serving businesses throughout Florida.
             OmniLocal is an all-in-one software that helps businesses take control of their local online presence.
+            Browse my <Link href="/profilo" className="font-medium text-zinc-900 underline decoration-teal-500 underline-offset-2 transition hover:text-teal-500 dark:text-zinc-100 dark:hover:text-teal-400">portfolio</Link> to see what I&apos;ve built.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink href="https://x.com/AlexOmniLocal" aria-label="X" icon={XIcon} />
@@ -341,6 +383,7 @@ export default async function Home() {
         </div>
       </Container>
       <Photos />
+      <FeaturedWork />
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">

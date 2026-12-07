@@ -1,11 +1,15 @@
+import { OG_IMAGE } from '@/components/StructuredData'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { TravelDashboard } from '@/components/travel/TravelDashboard'
 
 export const metadata = {
-  title: 'Alex Sparks - Travel Adventures & Experiences',
+  title: 'Travel Adventures & Map',
+  alternates: { canonical: '/travel' },
   description:
     "Follow Alex Sparks' travel adventures across America. Exploring new places, meeting new people, and finding inspiration for innovative solutions.",
   openGraph: {
+    images: [OG_IMAGE],
+    url: '/travel',
     title: 'Alex Sparks - Travel Map',
     description: 'Join Alex Sparks on a journey across America.',
   },

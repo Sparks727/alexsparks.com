@@ -2,11 +2,13 @@ import { Analytics } from "@vercel/analytics/react"
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
-import { PersonSchema, LocalBusinessSchema, OrganizationSchema } from '@/components/StructuredData'
+import { OG_IMAGE, SiteSchema, SITE_URL } from '@/components/StructuredData'
 
 import '@/styles/tailwind.css'
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'Alex Sparks',
   title: {
     template: '%s - Alex Sparks',
     default: 'Alex Sparks - Founder & Autonomous Problem Solver',
@@ -23,7 +25,9 @@ export const metadata = {
     'Local SEO',
     'OmniLocal',
     'Business Software',
-    'Digital Marketing'
+    'Digital Marketing',
+    'Alex Sparks Portfolio',
+    'Alex Sparks Clearwater',
   ],
   authors: [{ name: 'Alex Sparks', url: 'https://alex-sparks.com' }],
   creator: 'Alex Sparks',
@@ -37,14 +41,13 @@ export const metadata = {
     ],
   },
   alternates: {
-    types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
-    },
+    canonical: '/',
   },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Alex Sparks - Founder & Autonomous Problem Solver',
     description: 'Alex Sparks is an autonomous problem solver, web developer, and the founder of OmniLocal, helping businesses control their local online presence.',
-    url: 'https://alex-sparks.com',
+    url: '/',
     siteName: 'Alex Sparks',
     locale: 'en_US',
     type: 'website',
@@ -52,12 +55,19 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Alex Sparks - Founder & Autonomous Problem Solver',
     description: 'Alex Sparks is an autonomous problem solver, web developer, and the founder of OmniLocal.',
     creator: '@AlexOmniLocal',
+    images: [OG_IMAGE.url],
   }
 }
 
@@ -65,9 +75,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex h-full bg-zinc-50 dark:bg-black">
-        <PersonSchema />
-        <LocalBusinessSchema />
-        <OrganizationSchema />
+        <SiteSchema />
         <Providers>
           <div className="flex w-full">
             <Layout>{children}</Layout>
