@@ -204,7 +204,7 @@ const CSS = [
   ".cle-mist i{position:absolute;display:block;border-radius:50%;width:70cqw;height:26cqh;left:40cqw;top:52cqh;background:radial-gradient(closest-side,rgba(170,190,230,.16),rgba(170,190,230,0))}",
   ".cle-mist i+i{width:52cqw;height:20cqh;left:58cqw;top:66cqh;background:radial-gradient(closest-side,rgba(210,215,240,.12),rgba(210,215,240,0))}",
   ".cle-wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}",
-  ".cle-wires path{fill:none;stroke:#141110;stroke-width:1.6px;vector-effect:non-scaling-stroke;stroke-linecap:round}",
+  ".cle-wires path{fill:none;stroke:#141110;stroke-linecap:round}",
   ".cle-sway{transform-box:view-box;transform-origin:444px 350px}",
   ".cle-glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen}",
   ".cle-glow i{position:absolute;inset:0;display:block;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.5),rgba(255,178,96,.2) 42%,rgba(255,160,80,0) 78%)}",
@@ -588,6 +588,9 @@ export default function CloudLedgeHero({
                   <path
                     key={i}
                     pathLength={1}
+                    // 1.6px on screen at any size. Not non-scaling-stroke: that measures the
+                    // draw-on dash in screen px, which leaves a gap once the art is enlarged.
+                    strokeWidth={1.6 / (box?.s ?? 1)}
                     d={"M" + x1 + " " + y1 + " Q" + (x1 + x2) / 2 + " " + ((y1 + y2) / 2 + sag * 2) + " " + x2 + " " + y2}
                   />
                 ))}
