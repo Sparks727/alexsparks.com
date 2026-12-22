@@ -1,5 +1,4 @@
 import logoOmniLocal from '@/images/logos/omnilocal.png'
-import logoGGMS from '@/images/logos/ggms.png'
 import logoBlueSkyRoofing from '@/images/logos/blueskyroofing.png'
 import logoBusinessLocation from '@/images/logos/businesslocation.png'
 import logoSparksStack from '@/images/logos/sparks-stack.png'
@@ -47,13 +46,6 @@ export const projects = [
       'Optimal Location to Open a Google Business Profile',
     link: { href: 'https://www.businesslocation.us/', label: 'businesslocation.us' },
     logo: logoBusinessLocation,
-  },
-  {
-    name: 'GGMS',
-    description:
-      'Follow up system designed for Sierra Interactive platform with video landing pages, automations, action plans, smart filters, tags, and contact templates.',
-    link: { href: 'https://www.ggms.com/', label: 'ggms.com' },
-    logo: logoGGMS,
   },
   {
     name: 'The Higher Standards',
