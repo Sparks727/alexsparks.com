@@ -1,56 +1,56 @@
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { Card } from '@/components/Card'
 import {
-  ReactIcon,
-  NextJSIcon,
   VercelIcon,
-  TailwindIcon,
-  HeadlessUIIcon,
-  ShadcnUIIcon,
+  ClaudeCodeIcon,
+  CodexIcon,
+  GitHubIcon,
+  GrokIcon,
+  GeminiIcon,
 } from '@/components/icons/TechIcons'
 
 const technologies = [
   {
-    name: 'React',
-    description: 'A JavaScript library for building user interfaces',
-    icon: ReactIcon,
-    color: 'text-[#61DAFB]',
-    link: { href: 'https://reactjs.org/', label: 'reactjs.org' },
-  },
-  {
-    name: 'Next.js',
-    description: 'The React framework for production',
-    icon: NextJSIcon,
-    color: 'text-black dark:text-white',
-    link: { href: 'https://nextjs.org/', label: 'nextjs.org' },
-  },
-  {
     name: 'Vercel',
-    description: 'Cloud platform for static sites and Serverless Functions',
+    description: 'Cloud platform that hosts and deploys my websites',
     icon: VercelIcon,
-    color: 'text-black dark:text-white',
+    color: 'text-zinc-100',
     link: { href: 'https://vercel.com/', label: 'vercel.com' },
   },
   {
-    name: 'Tailwind CSS',
-    description: 'A utility-first CSS framework',
-    icon: TailwindIcon,
-    color: 'text-[#06B6D4]',
-    link: { href: 'https://tailwindcss.com/', label: 'tailwindcss.com' },
+    name: 'Claude Code',
+    description: "Anthropic's coding agent for building, testing, and shipping code",
+    icon: ClaudeCodeIcon,
+    color: 'text-[#D97757]',
+    link: { href: 'https://claude.com/product/claude-code', label: 'claude.com' },
   },
   {
-    name: 'Headless UI',
-    description: 'Unstyled, accessible UI components',
-    icon: HeadlessUIIcon,
-    color: 'text-[#1A1A1A] dark:text-white',
-    link: { href: 'https://headlessui.com/', label: 'headlessui.com' },
+    name: 'OpenAI Codex',
+    description: "OpenAI's coding agent for software development",
+    icon: CodexIcon,
+    color: 'text-zinc-100',
+    link: { href: 'https://openai.com/codex/', label: 'openai.com' },
   },
   {
-    name: 'shadcn/ui',
-    description: 'Beautifully designed components built with Radix UI and Tailwind CSS',
-    icon: ShadcnUIIcon,
-    color: 'text-black dark:text-white',
-    link: { href: 'https://ui.shadcn.com/', label: 'ui.shadcn.com' },
+    name: 'GitHub',
+    description: 'Code hosting, version control, and pull requests',
+    icon: GitHubIcon,
+    color: 'text-zinc-100',
+    link: { href: 'https://github.com/', label: 'github.com' },
+  },
+  {
+    name: 'Grok Build',
+    description: "xAI's coding agent for the terminal",
+    icon: GrokIcon,
+    color: 'text-zinc-100',
+    link: { href: 'https://x.ai/cli', label: 'x.ai' },
+  },
+  {
+    name: 'Google Gemini',
+    description: "Google's family of AI models and its AI assistant",
+    icon: GeminiIcon,
+    color: 'text-[#8AB4F8]',
+    link: { href: 'https://gemini.google.com/', label: 'gemini.google.com' },
   },
 ]
 
@@ -66,17 +66,17 @@ function LinkIcon(props) {
 }
 
 export const metadata = {
-  title: 'Tech Stack',
-  description: 'The technology stack Alex Sparks uses to build his website and portfolio projects: React, Next.js, Vercel, and more.',
-  alternates: { canonical: '/tech-stack' },
+  title: 'Tools & Tech Stack',
+  description: 'The tools Alex Sparks uses to build his website and portfolio projects: Vercel, Claude Code, OpenAI Codex, GitHub, Grok Build, and Google Gemini.',
+  alternates: { canonical: '/tools' },
 }
 
-export default function TechStack() {
+export default function Tools() {
   return (
     <SimpleLayout
       word="Tools"
-      title="My Websites Tech Stack"
-      intro="The modern web technologies that power my website and projects. Built with performance, accessibility, and developer experience in mind."
+      title="My Tools and Tech Stack"
+      intro="The tools I use to build and ship my website and projects, on a foundation of React, Next.js, and Tailwind CSS. Built with performance, accessibility, and developer experience in mind."
     >
       <ul
         role="list"
