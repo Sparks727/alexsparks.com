@@ -15,20 +15,20 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '80px',
-          background: '#18181b',
-          color: '#f4f4f5',
+          background: '#0e1526',
+          color: '#efe7d8',
         }}
       >
-        <div style={{ fontSize: 36, color: '#2dd4bf', marginBottom: 24 }}>
+        <div style={{ fontSize: 36, color: '#ffc480', marginBottom: 24 }}>
           alex-sparks.com
         </div>
         <div style={{ fontSize: 112, fontWeight: 700, lineHeight: 1 }}>
           Alex Sparks
         </div>
-        <div style={{ fontSize: 44, marginTop: 32, color: '#a1a1aa' }}>
+        <div style={{ fontSize: 44, marginTop: 32, color: '#adacb0' }}>
           Founder & Autonomous Problem Solver
         </div>
-        <div style={{ fontSize: 32, marginTop: 56, color: '#d4d4d8' }}>
+        <div style={{ fontSize: 32, marginTop: 56, color: '#cbc5bc' }}>
           OmniLocal · Sparks Stack · Portfolio · Clearwater, FL
         </div>
       </div>

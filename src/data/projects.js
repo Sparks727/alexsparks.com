@@ -1,5 +1,4 @@
 import logoOmniLocal from '@/images/logos/omnilocal.png'
-import logoGGMS from '@/images/logos/ggms.png'
 import logoBlueSkyRoofing from '@/images/logos/blueskyroofing.png'
 import logoBusinessLocation from '@/images/logos/businesslocation.png'
 import logoSparksStack from '@/images/logos/sparks-stack.png'
@@ -15,7 +14,6 @@ import logoBelleairBreakers from '@/images/logos/belleair-breakers.png'
 export const projects = [
   {
     name: 'OmniLocal',
-    featured: true,
     description:
       'We help with Google Local Service Ads, Google Business Profile optimization, Local SEO, SEM/PPC, Reputation management, and Technical education.',
     link: { href: 'https://www.omnilocal.com/', label: 'omnilocal.com' },
@@ -23,7 +21,6 @@ export const projects = [
   },
   {
     name: 'Sparks Pool Services',
-    featured: true,
     description:
       'Veteran-owned pool service company delivering crystal clear pools with military precision and integrity. Serving Pinellas County with residential and commercial pool cleaning services.',
     link: { href: 'https://www.sparkspoolservices.com/', label: 'sparkspoolservices.com' },
@@ -31,7 +28,6 @@ export const projects = [
   },
   {
     name: 'Blue Sky Roofing',
-    featured: true,
     description:
       'We use modern technology to save you money, communicate proactively, and give you an amazing final product.',
     link: { href: 'https://www.blueskyroofing.com/', label: 'blueskyroofing.com' },
@@ -39,7 +35,6 @@ export const projects = [
   },
   {
     name: 'Sparks Stack',
-    featured: true,
     description:
       'Video game tracker and backlog manager. Track every game you\'ve ever played — 4,600+ titles across 30 platforms, from NES to Switch, PlayStation to Xbox.',
     link: { href: 'https://www.sparksstack.com/', label: 'sparksstack.com' },
@@ -47,18 +42,10 @@ export const projects = [
   },
   {
     name: 'BusinessLocation',
-    featured: true,
     description:
       'Optimal Location to Open a Google Business Profile',
     link: { href: 'https://www.businesslocation.us/', label: 'businesslocation.us' },
     logo: logoBusinessLocation,
-  },
-  {
-    name: 'GGMS',
-    description:
-      'Follow up system designed for Sierra Interactive platform with video landing pages, automations, action plans, smart filters, tags, and contact templates.',
-    link: { href: 'https://www.ggms.com/', label: 'ggms.com' },
-    logo: logoGGMS,
   },
   {
     name: 'The Higher Standards',
@@ -97,7 +84,6 @@ export const projects = [
   },
   {
     name: 'Kasey Pros',
-    featured: true,
     description:
       'Blue Sky JobSite Golf League—the official, totally unofficial company leaderboard. Rankings from scoring average and round stats, movement after each outing, and a drag-and-drop team builder with PDF export for Friday matches.',
     link: { href: 'https://kasey-pros.vercel.app/', label: 'kasey-pros.vercel.app' },
@@ -114,5 +100,3 @@ export const projects = [
     logo: logoBelleairBreakers,
   },
 ]
-
-export const featuredProjects = projects.filter((project) => project.featured)

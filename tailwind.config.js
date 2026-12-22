@@ -8,6 +8,42 @@ module.exports = {
   darkMode: 'selector',
   plugins: [typographyPlugin],
   theme: {
+    extend: {
+      // Night-sky theme taken from the homepage hero. The site is written in
+      // `zinc` and `teal`, so those two scales are remapped instead of renaming
+      // every class: zinc runs warm cream to midnight navy, teal is lamp amber.
+      colors: {
+        zinc: {
+          50: '#faf6ee',
+          100: '#efe7d8',
+          200: '#e0d8ca',
+          300: '#cbc5bc',
+          400: '#adacb0',
+          500: '#858b9e',
+          600: '#4b5672',
+          700: '#2f3b59',
+          800: '#1c2740',
+          900: '#0e1526',
+          950: '#090e1b',
+        },
+        teal: {
+          50: '#fff6e8',
+          100: '#ffeacb',
+          200: '#ffdfb0',
+          300: '#ffd9a6',
+          400: '#ffc480',
+          500: '#ffb866',
+          600: '#e39a45',
+          700: '#b87428',
+          800: '#7d4e1a',
+          900: '#4a2f12',
+          950: '#2b1b0a',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+    },
     fontSize: {
       xs: ['0.8125rem', { lineHeight: '1.5rem' }],
       sm: ['0.875rem', { lineHeight: '1.5rem' }],

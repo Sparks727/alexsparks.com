@@ -18,6 +18,7 @@ export const metadata = {
 export default function Travel() {
   return (
     <SimpleLayout
+      word="Elsewhere"
       title="My Travel Bucket List Progress"
       intro="Living the American Dream: One State at a Time! 🇺🇸 Check out how many incredible places I've explored so far. Any suggestions for my next adventure?"
     >

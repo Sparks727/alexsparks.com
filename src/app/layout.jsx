@@ -1,3 +1,4 @@
+import { Inter } from 'next/font/google'
 import { Analytics } from "@vercel/analytics/react"
 
 import { Providers } from '@/app/providers'
@@ -5,6 +6,10 @@ import { Layout } from '@/components/Layout'
 import { OG_IMAGE, SiteSchema, SITE_URL } from '@/components/StructuredData'
 
 import '@/styles/tailwind.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+
+export const viewport = { themeColor: '#0e1526', colorScheme: 'dark' }
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,8 +78,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
+    <html
+      lang="en"
+      className={`dark h-full antialiased ${inter.variable}`}
+    >
+      <body className="flex h-full bg-zinc-900 font-sans">
         <SiteSchema />
         <Providers>
           <div className="flex w-full">

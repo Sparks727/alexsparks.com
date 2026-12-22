@@ -22,7 +22,7 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/tech-stack`,
+      url: `${baseUrl}/tools`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,

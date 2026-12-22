@@ -9,6 +9,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/tech-stack',
+        destination: '/tools',
+        permanent: true,
+      },
+      {
         source: '/career',
         destination: '/profilo',
         permanent: true,
