@@ -39,8 +39,8 @@ export default function Home() {
       <div className="-mt-16">
         <CloudLedgeHero
           height="max(100svh, 42rem)"
-          eyebrow="Alex Sparks, building from"
-          word="Clearwater"
+          eyebrow="Alex Sparks, always"
+          word="Building"
           ctaLabel="See my work"
           ctaHref="/profilo"
           name="Alex Sparks"

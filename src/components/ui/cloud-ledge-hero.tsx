@@ -31,7 +31,7 @@ import Link from "next/link"
  * page's own heading and copy as children plus a row of social links. That text
  * shows at once instead of waiting for the build-in. The word is not an <h1>
  * because the page has its own, and it is a little smaller below 1500px so
- * "Clearwater" clears the side column.
+ * "Building" clears the side column.
  */
 
 export interface CloudLedgeHeroProps {
@@ -172,9 +172,9 @@ export function landTop(b: { s: number; x: number; y: number }, cx: number) {
  */
 export function wordSize(w: number, h: number) {
   const m = mode(w)
-  if (m === "phone") return Math.min(0.17 * w, 0.3 * h)
-  if (m === "compact") return Math.min(0.11 * w, 0.3 * h)
-  return Math.min((w < 1500 ? 0.118 : 0.132) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
+  if (m === "phone") return Math.min(0.215 * w, 0.3 * h)
+  if (m === "compact") return Math.min(0.142 * w, 0.3 * h)
+  return Math.min((w < 1500 ? 0.15 : 0.165) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
 }
 
 /** How much a letter responds at distance d (in letter-heights) from the light. */
@@ -234,7 +234,7 @@ const CSS = [
   ".cle-note{font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
   "@container (max-width:759px){.cle-side{max-width:min(30ch,34cqw)}}",
   "@container (min-width:600px) and (max-width:879px){.cle-social{display:grid;grid-template-columns:repeat(3,auto)}}",
-  "@container (max-width:599px){.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:14px;max-width:44ch}}",
+  "@container (max-width:599px){.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:26px;max-width:44ch}}",
   // build-in: nothing shows until the fonts, the paintings and the layout are ready
   ".cle-root:not([data-ready=true]) .cle-in{opacity:0}",
   "@keyframes cle-fade{from{opacity:0}to{opacity:1}}",
