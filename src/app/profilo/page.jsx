@@ -22,6 +22,7 @@ export default function Profilo() {
     <>
       <PortfolioSchema projects={projects} />
       <SimpleLayout
+        word="Work"
         title="Alex Sparks' portfolio: software, sites, and side projects."
         intro="These are the products, websites, and tools I've built or helped grow, from OmniLocal and Sparks Stack to sites for local service businesses, real estate teams, and a few fun builds for my own community."
       >

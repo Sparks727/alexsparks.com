@@ -172,7 +172,7 @@ export default function SnakeGame() {
         {gameOver && (
           <button
             onClick={resetGame}
-            className="px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors mb-4"
+            className="px-4 py-2 bg-teal-500 text-zinc-900 rounded-lg hover:bg-teal-600 transition-colors mb-4"
           >
             Play Again
           </button>

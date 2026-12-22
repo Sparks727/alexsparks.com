@@ -74,6 +74,7 @@ export const metadata = {
 export default function TechStack() {
   return (
     <SimpleLayout
+      word="Tools"
       title="My Websites Tech Stack"
       intro="The modern web technologies that power my website and projects. Built with performance, accessibility, and developer experience in mind."
     >

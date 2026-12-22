@@ -24,7 +24,7 @@ import * as React from "react"
  * public/cloud-ledge-hero; they were generated with ChatGPT.
  *
  * Source: https://21st.dev/@kedhareswer/components/cloud-ledge-hero
- * Local changes: images are self-hosted, the CSS is injected as raw HTML, the
+ * Local changes: images and fonts are self-hosted, the CSS is injected as raw HTML, the
  * logo uses the first letter of `name`, the top padding clears the site
  * header, the word is not an <h1> because the page has its own, and the
  * word is a little smaller below 1200px so "Clearwater" clears the blurb.
@@ -49,13 +49,12 @@ export interface CloudLedgeHeroProps {
   height?: string
   /** Where sky.webp and cliff.webp live. */
   imageBase?: string
-  /** Google Fonts stylesheet, or null to bring your own Fraunces and Manrope. */
-  fontHref?: string | null
   className?: string
 }
 
-const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..500,0..100,0..1&family=Manrope:wght@400;500;600&display=swap"
+/** The fonts come from next/font in the root layout, through these variables. */
+const SERIF = "var(--font-fraunces),Georgia,serif"
+const SANS = "var(--font-manrope),ui-sans-serif,system-ui,sans-serif"
 
 const IMG_BASE = "/cloud-ledge-hero/"
 
@@ -192,7 +191,7 @@ const GRAIN =
 const EASE = "cubic-bezier(.22,.61,.36,1)"
 
 const CSS = [
-  ".cle-root{container-type:size;position:relative;overflow:hidden;font-family:Manrope,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}",
+  ".cle-root{container-type:size;position:relative;overflow:hidden;font-family:" + SANS + ";-webkit-font-smoothing:antialiased}",
   ".cle-root *{box-sizing:border-box}",
   ".cle-root img{max-width:none}",
   ".cle-card{position:absolute;inset:0;overflow:hidden;container-type:size;isolation:isolate}",
@@ -209,12 +208,12 @@ const CSS = [
   ".cle-glow i{position:absolute;inset:0;display:block;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.5),rgba(255,178,96,.2) 42%,rgba(255,160,80,0) 78%)}",
   ".cle-glow b{position:absolute;left:50%;top:50%;width:16%;height:12%;margin:-6% 0 0 -8%;display:block;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,220,.85),rgba(255,230,190,0))}",
   ".cle-grain{position:absolute;inset:-60px;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:" + GRAIN + "}",
-  ".cle-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(7,10,20,.86),rgba(7,10,20,.6) clamp(40px,9cqh,90px),rgba(7,10,20,0) clamp(110px,24cqh,240px)),linear-gradient(to bottom,rgba(7,10,20,.25),rgba(7,10,20,0) 22%)}",
+  ".cle-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(14,21,38),rgba(10,15,28,.66) clamp(40px,9cqh,90px),rgba(7,10,20,0) clamp(110px,24cqh,240px)),linear-gradient(to bottom,rgba(7,10,20,.25),rgba(7,10,20,0) 22%)}",
   ".cle-grid{position:absolute;inset:0;display:grid;padding:max(100px,4.4cqw) clamp(20px,3.6cqw,60px) clamp(16px,2.6cqw,38px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'head logo' 'head side' '. .' 'foot foot';column-gap:clamp(20px,4cqw,72px);pointer-events:none;color:" + PAL.ink + "}",
   ".cle-ghost{visibility:hidden}",
   ".cle-head{grid-area:head;align-self:start;justify-self:start;min-width:0}",
   ".cle-eyebrow{margin:0 0 .5em;font-size:clamp(13px,1.3cqw,20px);font-weight:500;letter-spacing:-.005em;line-height:1.3;color:" + PAL.ink + "}",
-  ".cle-word{margin:0;font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-style:italic;font-weight:340;font-size:var(--cle-ws,min(17.6cqw,34cqh));line-height:.92;letter-spacing:-.025em;white-space:nowrap;font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 1;color:" + PAL.ink + "}",
+  ".cle-word{margin:0;font-family:" + SERIF + ";font-style:italic;font-weight:340;font-size:var(--cle-ws,min(17.6cqw,34cqh));line-height:.92;letter-spacing:-.025em;white-space:nowrap;font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 1;color:" + PAL.ink + "}",
   ".cle-ch{display:inline-block}",
   ".cle-ci{display:inline-block;will-change:transform}",
   ".cle-logo{grid-area:logo;justify-self:end;align-self:start;width:clamp(36px,3.6cqw,54px);height:clamp(36px,3.6cqw,54px);color:" + PAL.ink + "}",
@@ -289,7 +288,7 @@ function LogoMark({ letter }: { letter: string }) {
         y="28.2"
         textAnchor="middle"
         fill="currentColor"
-        style={{ fontFamily: "Fraunces, Georgia, serif", fontStyle: "italic", fontSize: "21px", fontWeight: 400 }}
+        style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "21px", fontWeight: 400 }}
       >
         {letter}
       </text>
@@ -328,7 +327,6 @@ export default function CloudLedgeHero({
   services = ["interfaces", "motion", "identity"],
   height = "100svh",
   imageBase = IMG_BASE,
-  fontHref = FONT_HREF,
   className = "",
 }: CloudLedgeHeroProps) {
   const cardRef = React.useRef(null as HTMLDivElement | null)
@@ -351,7 +349,7 @@ export default function CloudLedgeHero({
   const box = size.w > 0 && size.text.length ? artBox(size.w, size.h, size.text, size.foot) : null
   const ready = fontsReady && (loaded >= 2 || imgTimeout) && box !== null
 
-  // fonts: inject the stylesheet once, then wait for the actual faces
+  // fonts: wait for the actual faces before measuring
   React.useEffect(() => {
     let done = false
     const finish = () => {
@@ -363,28 +361,27 @@ export default function CloudLedgeHero({
     const timer = window.setTimeout(finish, 2600)
     const waitFaces = () => {
       if (!document.fonts || !document.fonts.load) return finish()
+      const css = getComputedStyle(document.documentElement)
+      const face = (v: string) => css.getPropertyValue(v).trim() || "serif"
       Promise.all([
-        document.fonts.load("italic 340 80px Fraunces", word),
-        document.fonts.load("500 16px Manrope", eyebrow),
+        document.fonts.load("italic 340 80px " + face("--font-fraunces"), word),
+        document.fonts.load("500 16px " + face("--font-manrope"), eyebrow),
       ]).then(finish, finish)
     }
-    if (fontHref) {
-      let link = document.querySelector('link[data-cle-font="' + fontHref + '"]') as HTMLLinkElement | null
-      if (!link) {
-        link = document.createElement("link")
-        link.rel = "stylesheet"
-        link.href = fontHref
-        link.setAttribute("data-cle-font", fontHref)
-        link.addEventListener("load", waitFaces, { once: true })
-        document.head.appendChild(link)
-      } else if (link.sheet) waitFaces()
-      else link.addEventListener("load", waitFaces, { once: true })
-    } else waitFaces()
+    waitFaces()
     return () => {
       done = true
       window.clearTimeout(timer)
     }
-  }, [fontHref, word, eyebrow])
+  }, [word, eyebrow])
+
+  // Count finished images rather than load events: on a cached or fast load the
+  // images can finish before React hydrates, and those events are never seen.
+  const onImg = () => {
+    const imgs = cardRef.current ? Array.from(cardRef.current.querySelectorAll("img")) : []
+    setLoaded(imgs.filter((img) => img.complete).length)
+  }
+  React.useEffect(onImg, [])
 
   React.useEffect(() => {
     const t = window.setTimeout(() => setImgTimeout(true), 4500)
@@ -543,8 +540,6 @@ export default function CloudLedgeHero({
     p.tx = p.x
     p.ty = p.y
   }
-
-  const onImg = () => setLoaded((n) => n + 1)
 
   const boxStyle: React.CSSProperties | undefined = box
     ? { left: box.x, top: box.y, width: box.w, height: box.h }

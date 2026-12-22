@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react'
 import { ComposableMap, Geographies, Geography } from 'react-simple-maps'
-import { useTheme } from 'next-themes'
 
 import {
   STATE_ABBREV_TO_NAME,
@@ -11,28 +10,17 @@ import {
 
 const GEO_URL = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json'
 
-const MAP_STYLES = {
-  light: {
-    visited: '#14b8a6',
-    visitedHover: '#0d9488',
-    unvisited: '#e4e4e7',
-    unvisitedHover: '#d4d4d8',
-    stroke: '#ffffff',
-  },
-  dark: {
-    visited: '#2dd4bf',
-    visitedHover: '#14b8a6',
-    unvisited: '#3f3f46',
-    unvisitedHover: '#52525b',
-    stroke: '#27272a',
-  },
+// Visited states glow like the laptop in the homepage hero
+const colors = {
+  visited: '#ffc480',
+  visitedHover: '#ffd9a6',
+  unvisited: '#1c2740',
+  unvisitedHover: '#2f3b59',
+  stroke: '#0e1526',
 }
 
 export function TravelMap() {
-  const { resolvedTheme } = useTheme()
   const [hoveredState, setHoveredState] = useState(null)
-  const theme = resolvedTheme === 'dark' ? 'dark' : 'light'
-  const colors = MAP_STYLES[theme]
 
   const hoveredLabel = useMemo(() => {
     if (!hoveredState) {
