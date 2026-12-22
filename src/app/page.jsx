@@ -76,11 +76,9 @@ export default function Home() {
             </>
           }
         >
-          <h1 className="font-display text-xl italic leading-tight tracking-tight text-zinc-100 sm:text-2xl">
-            Alex Sparks.{' '}
-            <span className="block text-zinc-300">
-              Founder & Autonomous Problem Solver.
-            </span>
+          <h1 className="text-xl font-semibold leading-tight tracking-tight text-zinc-100 sm:text-2xl">
+            <span className="sr-only">Alex Sparks. </span>
+            Founder & Autonomous Problem Solver.
           </h1>
           <p className="cle-blurb">
             I&apos;m <TextLink href="/about">Alex Sparks</TextLink>, an autonomous problem solver, web developer, and the founder of OmniLocal, based in Clearwater, FL, serving businesses throughout Florida.

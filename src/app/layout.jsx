@@ -1,4 +1,4 @@
-import { Fraunces, Manrope } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Analytics } from "@vercel/analytics/react"
 
 import { Providers } from '@/app/providers'
@@ -7,14 +7,7 @@ import { OG_IMAGE, SiteSchema, SITE_URL } from '@/components/StructuredData'
 
 import '@/styles/tailwind.css'
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  style: 'italic',
-  axes: ['SOFT', 'WONK', 'opsz'],
-  variable: '--font-fraunces',
-})
-
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const viewport = { themeColor: '#0e1526', colorScheme: 'dark' }
 
@@ -87,7 +80,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`dark h-full antialiased ${fraunces.variable} ${manrope.variable}`}
+      className={`dark h-full antialiased ${inter.variable}`}
     >
       <body className="flex h-full bg-zinc-900 font-sans">
         <SiteSchema />

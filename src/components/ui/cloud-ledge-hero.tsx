@@ -9,7 +9,7 @@ import Link from "next/link"
  * leaning utility pole, a lone designer on the path whose laptop throws a
  * warm pool of light, and a moonlit sea of clouds beyond the rock ledge.
  *
- * The one bold device: a huge italic word set in the sky *between* the
+ * The one bold device: a huge word set in the sky *between* the
  * layers. The cloud sea is behind it; the clifftop, the pole and its wires
  * are in front of it. The layers separate under the pointer, the clouds
  * drift, the laptop glow breathes, and the letters near the pointer lift,
@@ -26,18 +26,18 @@ import Link from "next/link"
  * The figure's hair was recoloured from black to auburn in cliff.webp.
  *
  * Source: https://21st.dev/@kedhareswer/components/cloud-ledge-hero
- * Local changes: images and fonts are self-hosted, the CSS is injected as raw
+ * Local changes: images are self-hosted, the type is Inter, the CSS is injected as raw
  * HTML, and the top padding clears the site header. The side column takes the
  * page's own heading and copy as children plus a row of social links. That text
  * shows at once instead of waiting for the build-in. The word is not an <h1>
- * because the page has its own, and it is a little smaller below 1400px so
+ * because the page has its own, and it is a little smaller below 1500px so
  * "Clearwater" clears the side column.
  */
 
 export interface CloudLedgeHeroProps {
   /** Small line above the word. */
   eyebrow?: string
-  /** The huge italic word. One word reads best. */
+  /** The huge word. One word reads best. */
   word?: string
   /** Heading and copy above the button. */
   children?: React.ReactNode
@@ -56,9 +56,8 @@ export interface CloudLedgeHeroProps {
   className?: string
 }
 
-/** The fonts come from next/font in the root layout, through these variables. */
-const SERIF = "var(--font-fraunces),Georgia,serif"
-const SANS = "var(--font-manrope),ui-sans-serif,system-ui,sans-serif"
+/** The font comes from next/font in the root layout, through this variable. */
+const SANS = "var(--font-inter),ui-sans-serif,system-ui,sans-serif"
 
 const IMG_BASE = "/cloud-ledge-hero/"
 
@@ -173,9 +172,9 @@ export function landTop(b: { s: number; x: number; y: number }, cx: number) {
  */
 export function wordSize(w: number, h: number) {
   const m = mode(w)
-  if (m === "phone") return Math.min(0.195 * w, 0.3 * h)
-  if (m === "compact") return Math.min(0.146 * w, 0.3 * h)
-  return Math.min((w < 1400 ? 0.15 : 0.165) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
+  if (m === "phone") return Math.min(0.17 * w, 0.3 * h)
+  if (m === "compact") return Math.min(0.11 * w, 0.3 * h)
+  return Math.min((w < 1500 ? 0.118 : 0.132) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
 }
 
 /** How much a letter responds at distance d (in letter-heights) from the light. */
@@ -217,7 +216,7 @@ const CSS = [
   ".cle-ghost{visibility:hidden}",
   ".cle-head{grid-area:head;align-self:start;justify-self:start;min-width:0}",
   ".cle-eyebrow{margin:0 0 .5em;font-size:clamp(13px,1.3cqw,20px);font-weight:500;letter-spacing:-.005em;line-height:1.3;color:" + PAL.ink + "}",
-  ".cle-word{margin:0;font-family:" + SERIF + ";font-style:italic;font-weight:340;font-size:var(--cle-ws,min(17.6cqw,34cqh));line-height:.92;letter-spacing:-.025em;white-space:nowrap;font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 1;color:" + PAL.ink + "}",
+  ".cle-word{margin:0;font-weight:600;font-size:var(--cle-ws,min(14cqw,34cqh));line-height:.92;letter-spacing:-.05em;white-space:nowrap;color:" + PAL.ink + "}",
   ".cle-ch{display:inline-block}",
   ".cle-ci{display:inline-block;will-change:transform}",
   ".cle-side{pointer-events:auto;grid-area:side;justify-self:end;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.3cqw,20px);max-width:min(36ch,30cqw);text-shadow:0 1px 12px rgba(10,16,34,.7)}",
@@ -343,10 +342,10 @@ export default function CloudLedgeHero({
     const waitFaces = () => {
       if (!document.fonts || !document.fonts.load) return finish()
       const css = getComputedStyle(document.documentElement)
-      const face = (v: string) => css.getPropertyValue(v).trim() || "serif"
+      const face = (v: string) => css.getPropertyValue(v).trim() || "sans-serif"
       Promise.all([
-        document.fonts.load("italic 340 80px " + face("--font-fraunces"), word),
-        document.fonts.load("500 16px " + face("--font-manrope"), eyebrow),
+        document.fonts.load("600 80px " + face("--font-inter"), word),
+        document.fonts.load("500 16px " + face("--font-inter"), eyebrow),
       ]).then(finish, finish)
     }
     waitFaces()
@@ -487,7 +486,6 @@ export default function CloudLedgeHero({
         const dir = d > 0 ? 1 : -1
         el.style.transform = v ? "translateY(" + (-v * 0.075).toFixed(4) + "em) rotate(" + (dir * v * 3.2).toFixed(3) + "deg)" : ""
         el.style.color = v ? mix(v * 0.9) : ""
-        el.style.fontVariationSettings = v ? "'opsz' 144,'SOFT' " + (v * 100).toFixed(1) + ",'WONK' 1" : ""
       }
     }
     raf = requestAnimationFrame(tick)

@@ -49,7 +49,7 @@ function Family() {
     <section aria-labelledby="family-heading" className="mt-24 sm:mt-28">
       <h2
         id="family-heading"
-        className="font-display text-3xl italic tracking-tight text-zinc-100 sm:text-4xl"
+        className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl"
       >
         The crew at home
       </h2>
@@ -117,7 +117,7 @@ export default function About() {
             </div>
           </div>
           <div className="lg:order-first lg:row-span-2">
-            <h1 className="font-display text-4xl italic tracking-tight text-zinc-100 sm:text-5xl">
+            <h1 className="text-4xl font-semibold tracking-tight text-zinc-100 sm:text-5xl">
               I&apos;m Alex Sparks, and I&apos;m helping design the future.
             </h1>
             <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">

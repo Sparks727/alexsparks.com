@@ -49,7 +49,7 @@ export function PageBanner({ word }) {
         <div className="mx-auto w-full max-w-7xl lg:px-8">
           <div className="px-4 sm:px-8 lg:px-12">
             <div className="mx-auto max-w-2xl pb-6 pt-20 sm:pb-8 sm:pt-24 lg:max-w-5xl">
-              <span className="-ml-1 block whitespace-nowrap font-display text-[clamp(4.75rem,15vw,11rem)] italic leading-[0.95] tracking-tight text-zinc-100">
+              <span className="-ml-1 block whitespace-nowrap text-[clamp(4rem,13vw,9.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-zinc-100">
                 {word}
               </span>
             </div>

@@ -7,7 +7,7 @@ export function SimpleLayout({ word, title, intro, children }) {
       <PageBanner word={word} />
       <Container className="mt-8 sm:mt-10">
         <header className="max-w-2xl">
-          <h1 className="font-display text-4xl italic tracking-tight text-zinc-100 sm:text-5xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-zinc-100 sm:text-5xl">
             {title}
           </h1>
           <p className="mt-6 text-base text-zinc-400">{intro}</p>
