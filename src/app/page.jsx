@@ -37,8 +37,8 @@ export default function Home() {
       <div className="-mt-16">
         <CloudLedgeHero
           height="max(100svh, 42rem)"
-          eyebrow="Alex Sparks, always"
-          word="Building"
+          eyebrow="Alex"
+          word="Sparks"
           ctaLabel="See my work"
           ctaHref="/profilo"
           note={`© ${new Date().getFullYear()} Alex Sparks`}
