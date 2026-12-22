@@ -44,12 +44,6 @@ export default function Home() {
           ctaLabel="See my work"
           ctaHref="/profilo"
           name="Alex Sparks"
-          links={[
-            { label: 'About', href: '/about' },
-            { label: 'TechStack', href: '/tech-stack' },
-            { label: 'Profilo', href: '/profilo' },
-            { label: 'Travel', href: '/travel' },
-          ]}
           note={`© ${new Date().getFullYear()} Alex Sparks`}
           social={
             <>

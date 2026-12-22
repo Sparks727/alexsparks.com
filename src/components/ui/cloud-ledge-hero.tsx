@@ -27,10 +27,10 @@ import Link from "next/link"
  * Source: https://21st.dev/@kedhareswer/components/cloud-ledge-hero
  * Local changes: images and fonts are self-hosted, the CSS is injected as raw
  * HTML, and the top padding clears the site header. The side column takes the
- * page's own heading and copy as children plus a row of social links, and the
- * footer row is real navigation. That text shows at once instead of waiting for
- * the build-in. The word is not an <h1> because the page has its own, and it is
- * a little smaller below 1400px so "Clearwater" clears the side column.
+ * page's own heading and copy as children plus a row of social links. That text
+ * shows at once instead of waiting for the build-in. The word is not an <h1>
+ * because the page has its own, and it is a little smaller below 1400px so
+ * "Clearwater" clears the side column.
  */
 
 export interface CloudLedgeHeroProps {
@@ -46,9 +46,7 @@ export interface CloudLedgeHeroProps {
   ctaHref?: string
   /** Wordmark in the footer row, beside the globe. */
   name?: string
-  /** Footer row, centre: the site's pages. */
-  links?: { label: string; href: string }[]
-  /** Faint note at the end of the footer row (hidden on small cards). */
+  /** Faint note at the end of the footer row. */
   note?: string
   /** Must be a definite length: percentages collapse on a page with no height chain. */
   height?: string
@@ -229,19 +227,14 @@ const CSS = [
   ".cle-cta:hover{background:#ffd9a6;box-shadow:0 0 0 6px rgba(255,200,130,.14),0 10px 30px -8px rgba(255,190,110,.55)}",
   ".cle-cta:hover svg{transform:translateX(3px)}",
   ".cle-cta:focus-visible{outline:2px solid #ffd9a6;outline-offset:3px}",
-  ".cle-foot{grid-area:foot;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;font-size:clamp(12px,1cqw,14.5px);line-height:1.2}",
-  ".cle-brand{display:inline-flex;align-items:center;gap:.8em;justify-self:start;font-weight:500;color:" + PAL.ink + "}",
+  ".cle-foot{grid-area:foot;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:clamp(12px,1cqw,14.5px);line-height:1.2}",
+  ".cle-brand{display:inline-flex;align-items:center;gap:.8em;font-weight:500;color:" + PAL.ink + "}",
   ".cle-globe{width:clamp(26px,2.4cqw,36px);height:clamp(26px,2.4cqw,36px);flex:none}",
   ".cle-globe ellipse{transform-box:fill-box;transform-origin:center}",
-  ".cle-note{justify-self:end;font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
-  ".cle-nav{pointer-events:auto;display:flex;gap:clamp(6px,.8cqw,12px)}",
-  ".cle-nav a{padding:.75em 1.25em;border-radius:999px;border:1px solid rgba(239,231,216,.28);background:rgba(14,21,38,.62);color:" + PAL.ink + ";font-size:clamp(13px,1cqw,15px);font-weight:500;line-height:1;text-decoration:none;transition:background-color .4s " + EASE + ",color .4s " + EASE + ",border-color .4s " + EASE + "}",
-  ".cle-nav a:hover{background:#ffd9a6;border-color:#ffd9a6;color:" + PAL.card + "}",
-  ".cle-nav a:focus-visible{outline:2px solid #ffd9a6;outline-offset:3px}",
-  "@container (max-width:759px){.cle-note,.cle-brand{display:none}.cle-foot{grid-template-columns:1fr}.cle-nav{justify-self:center}.cle-side{max-width:min(30ch,34cqw)}}",
+  ".cle-note{font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
+  "@container (max-width:759px){.cle-side{max-width:min(30ch,34cqw)}}",
   "@container (min-width:600px) and (max-width:879px){.cle-social{display:grid;grid-template-columns:repeat(3,auto)}}",
-  "@container (max-width:599px){.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:14px;max-width:44ch}.cle-nav a{padding:.8em 1em}}",
-  "@container (max-width:379px){.cle-nav{gap:4px}.cle-nav a{padding:.8em .7em;font-size:12.5px}}",
+  "@container (max-width:599px){.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:14px;max-width:44ch}}",
   // build-in: nothing shows until the fonts, the paintings and the layout are ready
   ".cle-root:not([data-ready=true]) .cle-in{opacity:0}",
   "@keyframes cle-fade{from{opacity:0}to{opacity:1}}",
@@ -311,7 +304,6 @@ export default function CloudLedgeHero({
   ctaLabel = "Start a project",
   ctaHref = "/",
   name = "",
-  links = [],
   note = "",
   height = "100svh",
   imageBase = IMG_BASE,
@@ -660,13 +652,6 @@ export default function CloudLedgeHero({
               <Globe />
               {name}
             </span>
-            <nav className="cle-nav" aria-label="Pages">
-              {links.map((l) => (
-                <Link key={l.href} href={l.href}>
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
             <span className="cle-note">{note}</span>
           </div>
         </div>

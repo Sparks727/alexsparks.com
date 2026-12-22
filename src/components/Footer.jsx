@@ -21,7 +21,7 @@ function NavLink({ href, children }) {
 }
 
 export function Footer() {
-  // The homepage is one full-screen hero with its own links at the bottom
+  // The homepage is one full-screen hero with its own footer row
   if (usePathname() === '/') {
     return null
   }
