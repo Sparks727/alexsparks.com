@@ -1,49 +1,43 @@
-import Image from 'next/image'
+// Bright around the word, faint by the time they reach body text
+const starMask =
+  'linear-gradient(to bottom, black 16rem, rgb(0 0 0 / 0.3) 27rem, transparent)'
 
-import skyImage from '../../public/cloud-ledge-hero/sky.webp'
-
-const cloudMask = 'linear-gradient(to bottom, transparent 58%, black 82%)'
-
-function Sky({ priority, style }) {
-  return (
-    <Image
-      src={skyImage}
-      alt=""
-      fill
-      priority={priority}
-      sizes="100vw"
-      className="object-cover object-bottom"
-      style={style}
-    />
-  )
-}
-
-// The homepage hero's sky, cut down for inner pages. The word is decoration
-// (hidden from assistive tech); each page still renders its own <h1> below.
-// The negative margin pulls the sky up behind the 4rem-tall site header.
-export function PageBanner({ word }) {
+// Black space at the top of the page, easing into the navy the footer's clouds
+// sit in. Fills Layout's wrapper, behind the header, content and footer.
+function Space() {
   return (
     <div
       aria-hidden="true"
-      className="relative -mt-16 h-[clamp(17rem,42svh,25rem)] select-none overflow-hidden"
+      className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#000,#04060c_40rem,#0e1526)]"
     >
-      <Sky priority />
-      <div className="absolute inset-0 sm:px-8">
-        <div className="mx-auto h-full w-full max-w-7xl lg:px-8">
-          <div className="relative h-full px-4 sm:px-8 lg:px-12">
-            <div className="mx-auto flex h-full max-w-2xl items-end pb-24 sm:pb-[clamp(2.5rem,7svh,4.5rem)] lg:max-w-5xl">
-              <span className="-ml-1 whitespace-nowrap font-display text-[clamp(4.75rem,15vw,11rem)] italic leading-[0.95] tracking-tight text-zinc-100">
+      <div
+        className="absolute inset-x-0 top-0 h-[60rem] max-h-full"
+        style={{ maskImage: starMask, WebkitMaskImage: starMask }}
+      >
+        <div className="absolute inset-0 bg-[url(/space/stars.svg)]" />
+        <div className="absolute inset-0 animate-twinkle bg-[url(/space/stars-bright.svg)] motion-reduce:animate-none" />
+      </div>
+    </div>
+  )
+}
+
+// Opens the inner pages. The word is decoration (hidden from assistive tech);
+// each page still renders its own <h1> below.
+export function PageBanner({ word }) {
+  return (
+    <>
+      <Space />
+      <div aria-hidden="true" className="select-none sm:px-8">
+        <div className="mx-auto w-full max-w-7xl lg:px-8">
+          <div className="px-4 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-2xl pb-6 pt-20 sm:pb-8 sm:pt-24 lg:max-w-5xl">
+              <span className="-ml-1 block whitespace-nowrap font-display text-[clamp(4.75rem,15vw,11rem)] italic leading-[0.95] tracking-tight text-zinc-100">
                 {word}
               </span>
             </div>
           </div>
         </div>
       </div>
-      {/* The same clouds again, in front, so the word sits down into them */}
-      <Sky
-        style={{ maskImage: cloudMask, WebkitMaskImage: cloudMask, opacity: 0.55 }}
-      />
-      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-zinc-900 to-transparent" />
-    </div>
+    </>
   )
 }

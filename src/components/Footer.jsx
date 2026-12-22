@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ContainerInner, ContainerOuter } from '@/components/Container'
 import skyImage from '../../public/cloud-ledge-hero/sky.webp'
 
-const skyMask = 'linear-gradient(to bottom, transparent, black)'
+const skyMask = 'linear-gradient(to bottom, transparent, black 65%)'
 
 function NavLink({ href, children }) {
   return (
@@ -19,17 +19,17 @@ function NavLink({ href, children }) {
 
 export function Footer() {
   return (
-    <footer className="relative mt-16 flex-none overflow-hidden pt-40">
-      {/* Every page ends in the clouds the homepage opens with */}
+    <footer className="relative mt-16 flex-none overflow-hidden pt-44 sm:pt-80">
+      {/* Every page comes down to the clouds the homepage opens with */}
       <Image
         src={skyImage}
         alt=""
         fill
         sizes="100vw"
-        className="object-cover object-bottom opacity-50"
+        className="object-cover object-bottom opacity-90"
         style={{ maskImage: skyMask, WebkitMaskImage: skyMask }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-zinc-900 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-zinc-900 via-zinc-900/75 to-transparent" />
       <ContainerOuter className="relative">
         <div className="pb-12 pt-10">
           <ContainerInner>
