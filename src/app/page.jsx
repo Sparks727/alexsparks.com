@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
+import CloudLedgeHero from '@/components/ui/cloud-ledge-hero'
 import GamesEasterEgg from './GamesEasterEgg'
 import {
   GitHubIcon,
@@ -339,7 +340,21 @@ export default async function Home() {
   return (
     <>
       <GamesEasterEgg />
-      <Container className="mt-9">
+      {/* Pulled up by the header's height so the sky runs behind the nav */}
+      <div className="-mt-16">
+        <CloudLedgeHero
+          height="min(100svh, 900px)"
+          eyebrow="Alex Sparks, building from"
+          word="Clearwater"
+          blurb="Founder and autonomous problem solver. I build software that helps businesses take control of their local online presence."
+          ctaLabel="See my work"
+          ctaHref="/profilo"
+          name="Alex Sparks"
+          note="Founder of OmniLocal"
+          services={['software', 'local SEO', 'web']}
+        />
+      </div>
+      <Container className="mt-16 sm:mt-20">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
             Alex Sparks.
