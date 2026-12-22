@@ -40,10 +40,6 @@ module.exports = {
           950: '#2b1b0a',
         },
       },
-      keyframes: {
-        twinkle: { from: { opacity: '0.35' }, to: { opacity: '1' } },
-      },
-      animation: { twinkle: 'twinkle 4s ease-in-out infinite alternate' },
       fontFamily: {
         sans: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['var(--font-fraunces)', 'Georgia', 'serif'],
