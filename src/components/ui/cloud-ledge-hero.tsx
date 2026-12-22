@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 
 /**
  * Cloud Ledge Hero — a full-viewport landing hero for an independent
@@ -20,14 +21,16 @@ import * as React from "react"
  * button, then the logo and the footer row. Everything holds still under
  * prefers-reduced-motion.
  *
- * Self-contained: React is the only import. The two painted layers live in
+ * Imports only React and next/link. The two painted layers live in
  * public/cloud-ledge-hero; they were generated with ChatGPT.
  *
  * Source: https://21st.dev/@kedhareswer/components/cloud-ledge-hero
- * Local changes: images and fonts are self-hosted, the CSS is injected as raw HTML, the
- * logo uses the first letter of `name`, the top padding clears the site
- * header, the word is not an <h1> because the page has its own, and the
- * word is a little smaller below 1200px so "Clearwater" clears the blurb.
+ * Local changes: images and fonts are self-hosted, the CSS is injected as raw
+ * HTML, and the top padding clears the site header. The side column takes the
+ * page's own heading and copy as children plus a row of social links, and the
+ * footer row is real navigation. That text shows at once instead of waiting for
+ * the build-in. The word is not an <h1> because the page has its own, and it is
+ * a little smaller below 1400px so "Clearwater" clears the side column.
  */
 
 export interface CloudLedgeHeroProps {
@@ -35,16 +38,18 @@ export interface CloudLedgeHeroProps {
   eyebrow?: string
   /** The huge italic word. One word reads best. */
   word?: string
-  /** Supporting line next to the button. */
-  blurb?: string
+  /** Heading and copy above the button. */
+  children?: React.ReactNode
+  /** Icon links under the button. */
+  social?: React.ReactNode
   ctaLabel?: string
   ctaHref?: string
   /** Wordmark in the footer row, beside the globe. */
   name?: string
-  /** Faint centre note in the footer row (hidden on small cards). */
+  /** Footer row, centre: the site's pages. */
+  links?: { label: string; href: string }[]
+  /** Faint note at the end of the footer row (hidden on small cards). */
   note?: string
-  /** Footer row, right side. */
-  services?: string[]
   /** Must be a definite length: percentages collapse on a page with no height chain. */
   height?: string
   /** Where sky.webp and cliff.webp live. */
@@ -62,7 +67,6 @@ const IMG_BASE = "/cloud-ledge-hero/"
 const PAL = {
   card: "#0e1526",
   ink: "#efe7d8",
-  soft: "rgba(239,231,216,0.74)",
   bright: "rgba(239,231,216,0.88)",
 }
 const INK_RGB = [239, 231, 216]
@@ -107,7 +111,8 @@ export interface TextRect {
 /**
  * Where the art sits inside a card of w x h (CSS px). It covers the card
  * plus BLEED on every side. Wide and compact cards centre it; phones crop
- * towards the designer and the light.
+ * to the designer and the light, just past the pole, which would otherwise
+ * stand behind the text.
  *
  * It rests on the bottom edge unless that would put land under text: then
  * the art drops (and grows, so it still covers the top) until every column
@@ -127,7 +132,7 @@ export function artBox(w: number, h: number, text: TextRect[] = [], footLine = h
   const place = () => {
     s = Math.max(cover, (h + 2 * BLEED + drop) / ART_H)
     y = h + BLEED + drop - ART_H * s
-    x = mode(w) === "phone" ? w * 0.6 - LAPTOP.x * s : (w - ART_W * s) / 2
+    x = mode(w) === "phone" ? w * 0.42 - LAPTOP.x * s : (w - ART_W * s) / 2
     x = Math.min(-BLEED, Math.max(w + BLEED - ART_W * s, x))
   }
   place()
@@ -146,10 +151,10 @@ export function artBox(w: number, h: number, text: TextRect[] = [], footLine = h
     drop += need
     place()
   }
-  // keep the designer and the light above the footer row
-  const maxDrop = drop - Math.max(0, y + LAPTOP.y * s - footLine)
-  if (maxDrop < drop) {
-    drop = Math.max(0, maxDrop)
+  // keep the designer and the light above the footer row, even if the pole then
+  // stands behind some text; the scale changes with the drop, so step back to it
+  while (drop > 0 && y + (LAPTOP.y + 90) * s > footLine) {
+    drop = Math.max(0, drop - 4)
     place()
   }
   return { s, x, y, w: ART_W * s, h: ART_H * s, drop }
@@ -171,7 +176,7 @@ export function wordSize(w: number, h: number) {
   const m = mode(w)
   if (m === "phone") return Math.min(0.195 * w, 0.3 * h)
   if (m === "compact") return Math.min(0.146 * w, 0.3 * h)
-  return Math.min((w < 1200 ? 0.15 : 0.176) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
+  return Math.min((w < 1400 ? 0.15 : 0.165) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
 }
 
 /** How much a letter responds at distance d (in letter-heights) from the light. */
@@ -209,18 +214,17 @@ const CSS = [
   ".cle-glow b{position:absolute;left:50%;top:50%;width:16%;height:12%;margin:-6% 0 0 -8%;display:block;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,220,.85),rgba(255,230,190,0))}",
   ".cle-grain{position:absolute;inset:-60px;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:" + GRAIN + "}",
   ".cle-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(14,21,38),rgba(10,15,28,.66) clamp(40px,9cqh,90px),rgba(7,10,20,0) clamp(110px,24cqh,240px)),linear-gradient(to bottom,rgba(7,10,20,.25),rgba(7,10,20,0) 22%)}",
-  ".cle-grid{position:absolute;inset:0;display:grid;padding:max(100px,4.4cqw) clamp(20px,3.6cqw,60px) clamp(16px,2.6cqw,38px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'head logo' 'head side' '. .' 'foot foot';column-gap:clamp(20px,4cqw,72px);pointer-events:none;color:" + PAL.ink + "}",
+  ".cle-grid{position:absolute;inset:0;display:grid;padding:max(100px,4.4cqw) clamp(20px,3.6cqw,60px) clamp(16px,2.6cqw,38px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:'head side' '. .' 'foot foot';column-gap:clamp(20px,4cqw,72px);pointer-events:none;color:" + PAL.ink + "}",
   ".cle-ghost{visibility:hidden}",
   ".cle-head{grid-area:head;align-self:start;justify-self:start;min-width:0}",
   ".cle-eyebrow{margin:0 0 .5em;font-size:clamp(13px,1.3cqw,20px);font-weight:500;letter-spacing:-.005em;line-height:1.3;color:" + PAL.ink + "}",
   ".cle-word{margin:0;font-family:" + SERIF + ";font-style:italic;font-weight:340;font-size:var(--cle-ws,min(17.6cqw,34cqh));line-height:.92;letter-spacing:-.025em;white-space:nowrap;font-variation-settings:'opsz' 144,'SOFT' 0,'WONK' 1;color:" + PAL.ink + "}",
   ".cle-ch{display:inline-block}",
   ".cle-ci{display:inline-block;will-change:transform}",
-  ".cle-logo{grid-area:logo;justify-self:end;align-self:start;width:clamp(36px,3.6cqw,54px);height:clamp(36px,3.6cqw,54px);color:" + PAL.ink + "}",
-  ".cle-logo svg{display:block;width:100%;height:100%}",
-  ".cle-side{grid-area:side;margin-top:12px;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.3cqw,20px);max-width:min(32ch,30cqw)}",
-  ".cle-blurb{margin:0;font-size:clamp(13px,1.12cqw,16.5px);line-height:1.5;color:" + PAL.soft + "}",
-  ".cle-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:.6em;padding:.82em 1.15em .82em 1.3em;border-radius:999px;background:" + PAL.ink + ";color:" + PAL.card + ";font-size:clamp(13px,1.05cqw,15px);font-weight:600;letter-spacing:-.005em;text-decoration:none;line-height:1;transition:background-color .5s " + EASE + ",box-shadow .5s " + EASE + "}",
+  ".cle-side{pointer-events:auto;grid-area:side;justify-self:end;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.3cqw,20px);max-width:min(36ch,30cqw);text-shadow:0 1px 12px rgba(10,16,34,.7)}",
+  ".cle-social{display:flex;flex-wrap:wrap;gap:clamp(6px,.8cqw,10px)}",
+  ".cle-blurb{margin:0;font-size:clamp(13px,1.05cqw,16px);line-height:1.55;color:" + PAL.bright + "}",
+  ".cle-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:.6em;padding:.82em 1.15em .82em 1.3em;border-radius:999px;background:" + PAL.ink + ";color:" + PAL.card + ";font-size:clamp(13px,1.05cqw,15px);font-weight:600;letter-spacing:-.005em;text-decoration:none;text-shadow:none;line-height:1;transition:background-color .5s " + EASE + ",box-shadow .5s " + EASE + "}",
   ".cle-cta svg{width:1.05em;height:1.05em;transition:transform .5s " + EASE + "}",
   ".cle-cta:hover{background:#ffd9a6;box-shadow:0 0 0 6px rgba(255,200,130,.14),0 10px 30px -8px rgba(255,190,110,.55)}",
   ".cle-cta:hover svg{transform:translateX(3px)}",
@@ -229,13 +233,15 @@ const CSS = [
   ".cle-brand{display:inline-flex;align-items:center;gap:.8em;justify-self:start;font-weight:500;color:" + PAL.ink + "}",
   ".cle-globe{width:clamp(26px,2.4cqw,36px);height:clamp(26px,2.4cqw,36px);flex:none}",
   ".cle-globe ellipse{transform-box:fill-box;transform-origin:center}",
-  ".cle-note{justify-self:center;font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
-  ".cle-svc{justify-self:end;display:inline-flex;align-items:center;gap:.6em;color:" + PAL.bright + ";white-space:nowrap}",
-  ".cle-svc i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.8}",
-  "@container (max-width:759px){.cle-note{display:none}.cle-svc{grid-column:2;justify-self:center}.cle-side{max-width:min(26ch,31cqw)}.cle-blurb{font-size:12.5px;line-height:1.45}}",
-  "@container (max-width:599px){.cle-grid{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'head logo' 'side side' '. .' 'foot foot'}.cle-side{justify-self:start;align-self:start;margin-top:18px;max-width:34ch}.cle-blurb{font-size:13.5px}.cle-svc{grid-column:3;justify-self:end}.cle-foot{grid-template-columns:auto 1fr auto}}",
-  // landscape phones: no room for the logo above the blurb
-  "@container (max-height:480px){.cle-logo{visibility:hidden}}",
+  ".cle-note{justify-self:end;font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
+  ".cle-nav{pointer-events:auto;display:flex;gap:clamp(6px,.8cqw,12px)}",
+  ".cle-nav a{padding:.75em 1.25em;border-radius:999px;border:1px solid rgba(239,231,216,.28);background:rgba(14,21,38,.62);color:" + PAL.ink + ";font-size:clamp(13px,1cqw,15px);font-weight:500;line-height:1;text-decoration:none;transition:background-color .4s " + EASE + ",color .4s " + EASE + ",border-color .4s " + EASE + "}",
+  ".cle-nav a:hover{background:#ffd9a6;border-color:#ffd9a6;color:" + PAL.card + "}",
+  ".cle-nav a:focus-visible{outline:2px solid #ffd9a6;outline-offset:3px}",
+  "@container (max-width:759px){.cle-note,.cle-brand{display:none}.cle-foot{grid-template-columns:1fr}.cle-nav{justify-self:center}.cle-side{max-width:min(30ch,34cqw)}}",
+  "@container (min-width:600px) and (max-width:879px){.cle-social{display:grid;grid-template-columns:repeat(3,auto)}}",
+  "@container (max-width:599px){.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:14px;max-width:44ch}.cle-nav a{padding:.8em 1em}}",
+  "@container (max-width:379px){.cle-nav{gap:4px}.cle-nav a{padding:.8em .7em;font-size:12.5px}}",
   // build-in: nothing shows until the fonts, the paintings and the layout are ready
   ".cle-root:not([data-ready=true]) .cle-in{opacity:0}",
   "@keyframes cle-fade{from{opacity:0}to{opacity:1}}",
@@ -263,7 +269,7 @@ const CSS = [
 ].join("\n")
 
 /** Build-in beats, in seconds. */
-const BEAT = { sky: 0, land: 0.35, eyebrow: 0.7, word: 1.0, glow: 1.35, blurb: 1.7, cta: 2.05, chrome: 2.4 }
+const BEAT = { sky: 0, land: 0.35, eyebrow: 0.7, word: 1.0, glow: 1.35 }
 const LETTER_STEP = 0.06
 
 function delay(s: number, rise?: string): React.CSSProperties {
@@ -275,25 +281,6 @@ function delay(s: number, rise?: string): React.CSSProperties {
 function mix(t: number) {
   const c = INK_RGB.map((v, i) => Math.round(v + (WARM_RGB[i] - v) * t))
   return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"
-}
-
-function LogoMark({ letter }: { letter: string }) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22.5" stroke="currentColor" strokeOpacity=".7" strokeWidth="1.2" />
-      <path d="M9 34.5h30" stroke="currentColor" strokeOpacity=".4" strokeWidth="1" />
-      <path d="M19.6 34.5a4.4 4.4 0 0 1 8.8 0" stroke="#ffc98a" strokeWidth="1.3" />
-      <text
-        x="24.6"
-        y="28.2"
-        textAnchor="middle"
-        fill="currentColor"
-        style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "21px", fontWeight: 400 }}
-      >
-        {letter}
-      </text>
-    </svg>
-  )
 }
 
 function Globe() {
@@ -317,14 +304,15 @@ function Arrow() {
 }
 
 export default function CloudLedgeHero({
-  eyebrow = "Kedhareswer, designing from",
+  eyebrow = "",
   word = "elsewhere",
-  blurb = "Independent designer shaping interfaces, motion and identity for small, careful teams, usually long after dark.",
+  children,
+  social,
   ctaLabel = "Start a project",
-  ctaHref = "mailto:kedhareswer.12110626@gmail.com",
-  name = "Kedhareswer",
-  note = "Booking projects for early 2027",
-  services = ["interfaces", "motion", "identity"],
+  ctaHref = "/",
+  name = "",
+  links = [],
+  note = "",
   height = "100svh",
   imageBase = IMG_BASE,
   className = "",
@@ -659,34 +647,27 @@ export default function CloudLedgeHero({
         {/* front-most: the chrome */}
         <div className="cle-grid cle-ui">
           {head(false)}
-          <span className="cle-logo cle-in" role="img" aria-label={name} style={delay(BEAT.chrome)}>
-            <LogoMark letter={name.charAt(0)} />
-          </span>
           <div ref={sideRef} className="cle-side">
-            <p className="cle-blurb cle-in" style={delay(BEAT.blurb)}>
-              {blurb}
-            </p>
-            <a className="cle-cta cle-in" href={ctaHref} style={delay(BEAT.cta)}>
+            {children}
+            <Link className="cle-cta" href={ctaHref}>
               {ctaLabel}
               <Arrow />
-            </a>
+            </Link>
+            {social ? <div className="cle-social">{social}</div> : null}
           </div>
           <div ref={footRef} className="cle-foot">
-            <span className="cle-brand cle-in" style={delay(BEAT.chrome + 0.1)}>
+            <span className="cle-brand">
               <Globe />
               {name}
             </span>
-            <span className="cle-note cle-in" style={delay(BEAT.chrome + 0.2)}>
-              {note}
-            </span>
-            <span className="cle-svc cle-in" style={delay(BEAT.chrome + 0.3)}>
-              {services.map((s, i) => (
-                <React.Fragment key={s}>
-                  {i ? <i aria-hidden="true" /> : null}
-                  {s}
-                </React.Fragment>
+            <nav className="cle-nav" aria-label="Pages">
+              {links.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  {l.label}
+                </Link>
               ))}
-            </span>
+            </nav>
+            <span className="cle-note">{note}</span>
           </div>
         </div>
       </div>

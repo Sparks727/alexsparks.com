@@ -1,5 +1,8 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { ContainerInner, ContainerOuter } from '@/components/Container'
 import skyImage from '../../public/cloud-ledge-hero/sky.webp'
@@ -18,6 +21,11 @@ function NavLink({ href, children }) {
 }
 
 export function Footer() {
+  // The homepage is one full-screen hero with its own links at the bottom
+  if (usePathname() === '/') {
+    return null
+  }
+
   return (
     <footer className="relative mt-16 flex-none overflow-hidden pt-44 sm:pt-80">
       {/* Every page comes down to the clouds the homepage opens with */}
