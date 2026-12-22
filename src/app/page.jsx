@@ -43,7 +43,6 @@ export default function Home() {
           word="Building"
           ctaLabel="See my work"
           ctaHref="/profilo"
-          name="Alex Sparks"
           note={`© ${new Date().getFullYear()} Alex Sparks`}
           social={
             <>

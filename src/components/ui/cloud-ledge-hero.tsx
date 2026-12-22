@@ -45,8 +45,6 @@ export interface CloudLedgeHeroProps {
   social?: React.ReactNode
   ctaLabel?: string
   ctaHref?: string
-  /** Wordmark in the footer row, beside the globe. */
-  name?: string
   /** Faint note at the end of the footer row. */
   note?: string
   /** Must be a definite length: percentages collapse on a page with no height chain. */
@@ -227,10 +225,7 @@ const CSS = [
   ".cle-cta:hover{background:#ffd9a6;box-shadow:0 0 0 6px rgba(255,200,130,.14),0 10px 30px -8px rgba(255,190,110,.55)}",
   ".cle-cta:hover svg{transform:translateX(3px)}",
   ".cle-cta:focus-visible{outline:2px solid #ffd9a6;outline-offset:3px}",
-  ".cle-foot{grid-area:foot;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:clamp(12px,1cqw,14.5px);line-height:1.2}",
-  ".cle-brand{display:inline-flex;align-items:center;gap:.8em;font-weight:500;color:" + PAL.ink + "}",
-  ".cle-globe{width:clamp(26px,2.4cqw,36px);height:clamp(26px,2.4cqw,36px);flex:none}",
-  ".cle-globe ellipse{transform-box:fill-box;transform-origin:center}",
+  ".cle-foot{grid-area:foot;display:flex;justify-content:flex-end;font-size:clamp(12px,1cqw,14.5px);line-height:1.2}",
   ".cle-note{font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
   "@container (max-width:759px){.cle-side{max-width:min(30ch,34cqw)}}",
   "@container (min-width:600px) and (max-width:879px){.cle-social{display:grid;grid-template-columns:repeat(3,auto)}}",
@@ -244,7 +239,6 @@ const CSS = [
   "@keyframes cle-mist{from{transform:translateX(-6cqw)}to{transform:translateX(5cqw)}}",
   "@keyframes cle-breath{from{opacity:.55}to{opacity:1}}",
   "@keyframes cle-sway{from{transform:rotate(-.35deg)}to{transform:rotate(.35deg)}}",
-  "@keyframes cle-turn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.06)}}",
   "@keyframes cle-grain{0%{transform:translate(0,0)}25%{transform:translate(-23px,17px)}50%{transform:translate(19px,-29px)}75%{transform:translate(-11px,-13px)}100%{transform:translate(0,0)}}",
   ".cle-root[data-ready=true] .cle-in{animation:cle-up 1.15s " + EASE + " var(--d,0s) both}",
   ".cle-root[data-ready=true] .cle-fade{animation-name:cle-fade;animation-duration:1.4s}",
@@ -254,11 +248,8 @@ const CSS = [
   ".cle-root[data-ready=true] .cle-mist i+i{animation-duration:27s;animation-direction:alternate-reverse}",
   ".cle-root[data-ready=true] .cle-glow i{animation:cle-breath 3.8s ease-in-out 2.6s infinite alternate both}",
   ".cle-root[data-ready=true] .cle-sway{animation:cle-sway 7s ease-in-out infinite alternate}",
-  ".cle-root[data-ready=true] .cle-globe ellipse{animation:cle-turn 7s ease-in-out infinite}",
-  ".cle-root[data-ready=true] .cle-globe ellipse+ellipse{animation-delay:-2.33s}",
-  ".cle-root[data-ready=true] .cle-globe ellipse+ellipse+ellipse{animation-delay:-4.66s}",
   ".cle-root[data-ready=true] .cle-grain{animation:cle-grain 1.2s steps(4) infinite}",
-  "@media (prefers-reduced-motion:reduce){.cle-root .cle-in,.cle-root .cle-drift,.cle-root .cle-mist i,.cle-root .cle-glow i,.cle-root .cle-sway,.cle-root .cle-globe ellipse,.cle-root .cle-grain,.cle-root .cle-wires path{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.cle-cta,.cle-cta svg{transition:none}}",
+  "@media (prefers-reduced-motion:reduce){.cle-root .cle-in,.cle-root .cle-drift,.cle-root .cle-mist i,.cle-root .cle-glow i,.cle-root .cle-sway,.cle-root .cle-grain,.cle-root .cle-wires path{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.cle-cta,.cle-cta svg{transition:none}}",
 ].join("\n")
 
 /** Build-in beats, in seconds. */
@@ -276,18 +267,6 @@ function mix(t: number) {
   return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"
 }
 
-function Globe() {
-  return (
-    <svg className="cle-globe" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <circle cx="18" cy="18" r="16.5" stroke="currentColor" strokeOpacity=".75" strokeWidth="1.1" />
-      <path d="M1.5 18h33M4.6 9.5h26.8M4.6 26.5h26.8" stroke="currentColor" strokeOpacity=".35" strokeWidth="1" />
-      <ellipse cx="18" cy="18" rx="7" ry="16.5" stroke="currentColor" strokeOpacity=".6" strokeWidth="1" />
-      <ellipse cx="18" cy="18" rx="12.5" ry="16.5" stroke="currentColor" strokeOpacity=".35" strokeWidth="1" />
-      <ellipse cx="18" cy="18" rx="2.5" ry="16.5" stroke="currentColor" strokeOpacity=".45" strokeWidth="1" />
-    </svg>
-  )
-}
-
 function Arrow() {
   return (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -303,7 +282,6 @@ export default function CloudLedgeHero({
   social,
   ctaLabel = "Start a project",
   ctaHref = "/",
-  name = "",
   note = "",
   height = "100svh",
   imageBase = IMG_BASE,
@@ -647,10 +625,6 @@ export default function CloudLedgeHero({
             {social ? <div className="cle-social">{social}</div> : null}
           </div>
           <div ref={footRef} className="cle-foot">
-            <span className="cle-brand">
-              <Globe />
-              {name}
-            </span>
             <span className="cle-note">{note}</span>
           </div>
         </div>
