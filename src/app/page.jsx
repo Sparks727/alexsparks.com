@@ -1,7 +1,6 @@
 import Link from 'next/link'
 
 import CloudLedgeHero from '@/components/ui/cloud-ledge-hero'
-import GamesEasterEgg from './GamesEasterEgg'
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -34,7 +33,6 @@ function TextLink(props) {
 export default function Home() {
   return (
     <>
-      <GamesEasterEgg />
       {/* Pulled up by the header's height so the sky runs behind the nav */}
       <div className="-mt-16">
         <CloudLedgeHero
