@@ -23,6 +23,7 @@ import Link from "next/link"
  *
  * Imports only React and next/link. The two painted layers live in
  * public/cloud-ledge-hero; they were generated with ChatGPT.
+ * The figure's hair was recoloured from black to auburn in cliff.webp.
  *
  * Source: https://21st.dev/@kedhareswer/components/cloud-ledge-hero
  * Local changes: images and fonts are self-hosted, the CSS is injected as raw
