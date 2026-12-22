@@ -32,7 +32,7 @@ import Link from "next/link"
  * page's own heading and copy as children plus a row of social links. That text
  * shows at once instead of waiting for the build-in. The word is not an <h1>
  * because the page has its own, and it is a little smaller below 1500px so
- * "Sparks" clears the side column.
+ * "Building" clears the side column.
  */
 
 export interface CloudLedgeHeroProps {
@@ -171,9 +171,9 @@ export function landTop(b: { s: number; x: number; y: number }, cx: number) {
  */
 export function wordSize(w: number, h: number) {
   const m = mode(w)
-  if (m === "phone") return Math.min(0.24 * w, 0.3 * h)
-  if (m === "compact") return Math.min(0.155 * w, 0.3 * h)
-  return Math.min((w < 1500 ? 0.165 : 0.18) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
+  if (m === "phone") return Math.min(0.215 * w, 0.3 * h)
+  if (m === "compact") return Math.min(0.142 * w, 0.3 * h)
+  return Math.min((w < 1500 ? 0.15 : 0.165) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
 }
 
 /** How much a letter responds at distance d (in letter-heights) from the light. */
@@ -214,7 +214,7 @@ const CSS = [
   ".cle-grid{position:absolute;inset:0;display:grid;padding:max(100px,4.4cqw) clamp(20px,3.6cqw,60px) clamp(16px,2.6cqw,38px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:'head side' '. .' 'foot foot';column-gap:clamp(20px,4cqw,72px);pointer-events:none;color:" + PAL.ink + "}",
   ".cle-ghost{visibility:hidden}",
   ".cle-head{grid-area:head;align-self:start;justify-self:start;min-width:0}",
-  ".cle-eyebrow{margin:0 0 .15em;font-size:clamp(24px,3cqw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:" + PAL.ink + "}",
+  ".cle-eyebrow{margin:0 0 .5em;font-size:clamp(13px,1.3cqw,20px);font-weight:500;letter-spacing:-.005em;line-height:1.3;color:" + PAL.ink + "}",
   ".cle-word{margin:0;font-weight:600;font-size:var(--cle-ws,min(14cqw,34cqh));line-height:.92;letter-spacing:-.05em;white-space:nowrap;color:" + PAL.ink + "}",
   ".cle-ch{display:inline-block}",
   ".cle-ci{display:inline-block;will-change:transform}",
