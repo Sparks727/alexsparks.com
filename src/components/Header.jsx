@@ -14,7 +14,6 @@ import {
 } from '@headlessui/react'
 import clsx from 'clsx'
 
-import { Container } from '@/components/Container'
 import avatarImage from '@/images/avatar.png'
 
 function CloseIcon(props) {
@@ -265,8 +264,9 @@ export function Header() {
             position: 'var(--header-position)',
           }}
         >
-          <Container
-            className="top-[var(--header-top,theme(spacing.6))] w-full"
+          {/* Full width, with the homepage hero's side padding, so the avatar sits in the corner */}
+          <div
+            className="top-[var(--header-top,theme(spacing.6))] w-full px-4 md:px-[clamp(20px,3.6vw,60px)]"
             style={{
               position: 'var(--header-inner-position)',
             }}
@@ -283,7 +283,7 @@ export function Header() {
               </div>
               <div className="hidden md:block md:flex-1" />
             </div>
-          </Container>
+          </div>
         </div>
       </header>
     </>
