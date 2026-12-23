@@ -78,8 +78,8 @@ export default function Home() {
             Founder & Autonomous Problem Solver.
           </h1>
           <p className="cle-blurb">
-            I&apos;m an <TextLink href="/about">autonomous problem solver</TextLink>, web developer, and the founder of OmniLocal, based in Clearwater, FL, serving businesses throughout Florida.
-            OmniLocal is an all-in-one software that helps businesses take control of their local online presence.
+            I&apos;m a web developer and the co-founder of OmniLocal, all-in-one software that helps businesses take control of their local online presence.
+            I&apos;m based in Clearwater, FL, and work with businesses throughout Florida.
             Browse my <TextLink href="/profilo">portfolio</TextLink> to see what I&apos;ve built.
           </p>
         </CloudLedgeHero>
