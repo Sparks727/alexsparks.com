@@ -46,12 +46,19 @@ export function SiteSchema() {
         },
         jobTitle: 'Founder & Autonomous Problem Solver',
         description:
-          'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniLocal, based in Clearwater, Florida. He is building OmniUltra, an agentic platform for managing your business using AI agents.',
-        worksFor: {
-          '@type': 'Organization',
-          name: 'OmniLocal',
-          url: 'https://www.omnilocal.com/',
-        },
+          'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniUltra, an agentic platform for managing your business using AI agents. He is based in Clearwater, Florida.',
+        worksFor: [
+          {
+            '@type': 'Organization',
+            name: 'OmniUltra',
+            url: 'https://www.omniultra.com/',
+          },
+          {
+            '@type': 'Organization',
+            name: 'OmniLocal',
+            url: 'https://www.omnilocal.com/',
+          },
+        ],
         homeLocation: {
           '@type': 'Place',
           address: {

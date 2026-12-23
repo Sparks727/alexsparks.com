@@ -19,7 +19,7 @@ export const metadata = {
     default: 'Alex Sparks - Founder & Autonomous Problem Solver',
   },
   description:
-    'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniLocal. Based in Clearwater, FL, he is building OmniUltra, an agentic platform for managing your business using AI agents.',
+    'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniUltra. Based in Clearwater, FL, he is building an agentic platform for managing your business using AI agents.',
   keywords: [
     'Alex Sparks',
     'Founder',
@@ -53,7 +53,7 @@ export const metadata = {
   openGraph: {
     images: [OG_IMAGE],
     title: 'Alex Sparks - Founder & Autonomous Problem Solver',
-    description: 'Alex Sparks is an autonomous problem solver and web developer building OmniUltra, an agentic platform for managing your business using AI agents.',
+    description: 'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniUltra, an agentic platform for managing your business using AI agents.',
     url: '/',
     siteName: 'Alex Sparks',
     locale: 'en_US',
@@ -72,7 +72,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Alex Sparks - Founder & Autonomous Problem Solver',
-    description: 'Alex Sparks is an autonomous problem solver and web developer building OmniUltra, an agentic platform for managing your business using AI agents.',
+    description: 'Alex Sparks is an autonomous problem solver, web developer, and the co-founder of OmniUltra, an agentic platform for managing your business using AI agents.',
     creator: '@AlexOmniLocal',
     images: [OG_IMAGE.url],
   }
