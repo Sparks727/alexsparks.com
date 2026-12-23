@@ -40,7 +40,7 @@ export default function Home() {
           eyebrow="Hello, I'm"
           word="Alex Sparks"
           ctaLabel="See OmniUltra"
-          ctaHref="/profilo#omniultra"
+          ctaHref="https://www.omniultra.com/"
           note={`© ${new Date().getFullYear()} Alex Sparks`}
           social={
             <>
@@ -78,7 +78,7 @@ export default function Home() {
             Founder & Autonomous Problem Solver.
           </h1>
           <p className="cle-blurb">
-            I&apos;m a web developer, and the work I&apos;m most proud of is <TextLink href="https://www.omniultra.com/">OmniUltra</TextLink>, an agentic platform that helps you manage your business using AI agents.
+            I&apos;m a web developer and the co-founder of <TextLink href="https://www.omniultra.com/">OmniUltra</TextLink>, an agentic platform that helps you manage your business using AI agents.
             I&apos;m based in Clearwater, FL, and work with businesses all over the world.
             Browse my <TextLink href="/profilo">portfolio</TextLink> to see what I&apos;ve built.
           </p>

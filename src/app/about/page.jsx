@@ -141,7 +141,7 @@ export default function About() {
                 Heeler/Staffordshire Terrier mix).
               </p>
               <p>
-                Currently, I am building{' '}
+                I&apos;m the co-founder of{' '}
                 <Link
                   href="https://www.omniultra.com/"
                   className="font-medium text-zinc-900 underline decoration-teal-500 underline-offset-2 transition hover:text-teal-500 dark:text-zinc-100 dark:hover:text-teal-400"
@@ -149,9 +149,9 @@ export default function About() {
                   OmniUltra
                 </Link>
                 , an agentic platform for managing your business using AI
-                agents. It&apos;s the work I&apos;m most proud of. I&apos;m
-                also the co-founder of OmniLocal, the local marketing agency
-                that works within OmniUltra.
+                agents. It&apos;s the work I&apos;m most proud of. I also
+                co-founded OmniLocal, the local marketing agency that works
+                within OmniUltra.
               </p>
               <p>
                 Spearheading the implementation of cutting-edge features for
