@@ -78,7 +78,7 @@ export default function Home() {
             Founder & Autonomous Problem Solver.
           </h1>
           <p className="cle-blurb">
-            I&apos;m <TextLink href="/about">Alex Sparks</TextLink>, an autonomous problem solver, web developer, and the founder of OmniLocal, based in Clearwater, FL, serving businesses throughout Florida.
+            I&apos;m an <TextLink href="/about">autonomous problem solver</TextLink>, web developer, and the founder of OmniLocal, based in Clearwater, FL, serving businesses throughout Florida.
             OmniLocal is an all-in-one software that helps businesses take control of their local online presence.
             Browse my <TextLink href="/profilo">portfolio</TextLink> to see what I&apos;ve built.
           </p>
