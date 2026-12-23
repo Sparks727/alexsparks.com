@@ -89,9 +89,14 @@ export const WIRES = [
   [471, 344, -40, 380, 30],
 ]
 
-export function mode(w: number) {
-  return w < 600 ? "phone" : w < 760 ? "compact" : "wide"
+/**
+ * Upright phones and tablets stack the copy over the art. Anything wider than
+ * tall has no room for that, so it puts the copy beside the word instead.
+ */
+export function mode(w: number, h: number) {
+  return w <= 1040 && h >= w ? "stacked" : w < 760 ? "compact" : "wide"
 }
+const STACKED = "(max-width:1040px) and (orientation:portrait)"
 
 /** The leaning pole's columns: the one piece of land allowed to rise in front of the word. */
 export const POLE_COLS = [12, 13, 14]
@@ -107,7 +112,7 @@ export interface TextRect {
 
 /**
  * Where the art sits inside a card of w x h (CSS px). It covers the card
- * plus BLEED on every side. Wide and compact cards centre it; phones crop
+ * plus BLEED on every side. Wide and compact cards centre it; stacked cards crop
  * to the designer and the light, just past the pole, which would otherwise
  * stand behind the text.
  *
@@ -129,7 +134,7 @@ export function artBox(w: number, h: number, text: TextRect[] = [], footLine = h
   const place = () => {
     s = Math.max(cover, (h + 2 * BLEED + drop) / ART_H)
     y = h + BLEED + drop - ART_H * s
-    x = mode(w) === "phone" ? w * 0.42 - LAPTOP.x * s : (w - ART_W * s) / 2
+    x = mode(w, h) === "stacked" ? (w < 600 ? w * 0.42 : 160 * s) - LAPTOP.x * s : (w - ART_W * s) / 2
     x = Math.min(-BLEED, Math.max(w + BLEED - ART_W * s, x))
   }
   place()
@@ -170,8 +175,8 @@ export function landTop(b: { s: number; x: number; y: number }, cx: number) {
  * the pole's crossing and the designer all fit above the footer.
  */
 export function wordSize(w: number, h: number) {
-  const m = mode(w)
-  if (m === "phone") return Math.min(0.16 * w, 0.3 * h)
+  const m = mode(w, h)
+  if (m === "stacked") return Math.min(0.16 * w, 0.16 * h)
   if (m === "compact") return Math.min(0.103 * w, 0.3 * h)
   return Math.min((w < 1500 ? 0.114 : 0.126) * w, 0.34 * h, (0.34 * h * 2.1 * h) / w)
 }
@@ -229,8 +234,10 @@ const CSS = [
   ".cle-foot{grid-area:foot;display:flex;justify-content:flex-end;font-size:clamp(12px,1cqw,14.5px);line-height:1.2}",
   ".cle-note{font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
   "@container (max-width:759px){.cle-side{max-width:min(30ch,34cqw)}}",
-  "@container (min-width:600px) and (max-width:879px){.cle-social{display:grid;grid-template-columns:repeat(3,auto)}}",
-  "@container (max-width:599px){.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:26px;max-width:44ch}}",
+  "@container (max-width:879px) and (orientation:landscape){.cle-social{display:grid;grid-template-columns:repeat(3,auto)}}",
+  "@container " + STACKED + "{.cle-grid{grid-template-areas:'head head' 'side side' '. .' 'foot foot';grid-template-rows:auto auto minmax(0,1fr) auto}.cle-side{justify-self:start;margin-top:26px;max-width:44ch}}",
+  // tablets: the phone layout, scaled up to the bigger screen
+  "@container (min-width:600px) and " + STACKED + "{.cle-eyebrow{font-size:clamp(18px,2.8cqw,26px)}.cle-side{gap:20px;max-width:54ch}.cle-side h1{font-size:clamp(28px,3.8cqw,36px);line-height:1.2}.cle-blurb{font-size:clamp(16px,2.2cqw,20px)}.cle-cta{font-size:17px}.cle-social{gap:10px}.cle-foot{font-size:14px}}",
   // build-in: nothing shows until the fonts, the paintings and the layout are ready
   ".cle-root:not([data-ready=true]) .cle-in{opacity:0}",
   "@keyframes cle-fade{from{opacity:0}to{opacity:1}}",

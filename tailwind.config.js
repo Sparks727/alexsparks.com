@@ -9,6 +9,13 @@ module.exports = {
   plugins: [typographyPlugin],
   theme: {
     extend: {
+      // Tablets get the phone layout, so `lg` also skips the largest iPads held
+      // upright (the hero does the same in cloud-ledge-hero.tsx).
+      screens: {
+        lg: {
+          raw: '(min-width: 1041px), (min-width: 1024px) and (orientation: landscape)',
+        },
+      },
       // Night-sky theme taken from the homepage hero. The site is written in
       // `zinc` and `teal`, so those two scales are remapped instead of renaming
       // every class: zinc runs warm cream to midnight navy, teal is lamp amber.

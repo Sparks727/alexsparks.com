@@ -9,7 +9,7 @@ export function VisitedList() {
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
         Destinations explored outside the continental U.S.
       </p>
-      <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+      <ul className="mt-5 grid gap-4 lg:grid-cols-3">
         {internationalTrips.map((trip) => (
           <li
             key={trip.country}
