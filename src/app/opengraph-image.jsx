@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
           Founder & Autonomous Problem Solver
         </div>
         <div style={{ fontSize: 32, marginTop: 56, color: '#cbc5bc' }}>
-          OmniLocal · Sparks Stack · Portfolio · Clearwater, FL
+          OmniUltra · OmniLocal · Portfolio · Clearwater, FL
         </div>
       </div>
     ),

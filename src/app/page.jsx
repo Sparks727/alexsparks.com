@@ -39,8 +39,8 @@ export default function Home() {
           height="max(100svh, 42rem)"
           eyebrow="Hello, I'm"
           word="Alex Sparks"
-          ctaLabel="See my work"
-          ctaHref="/profilo"
+          ctaLabel="See OmniUltra"
+          ctaHref="/profilo#omniultra"
           note={`© ${new Date().getFullYear()} Alex Sparks`}
           social={
             <>
@@ -78,7 +78,7 @@ export default function Home() {
             Founder & Autonomous Problem Solver.
           </h1>
           <p className="cle-blurb">
-            I&apos;m a web developer and the co-founder of OmniLocal, all-in-one software that helps businesses take control of their local online presence.
+            I&apos;m a web developer, and the work I&apos;m most proud of is <TextLink href="https://www.omniultra.com/">OmniUltra</TextLink>, an agentic platform that helps you manage your business using AI agents.
             I&apos;m based in Clearwater, FL, and work with businesses throughout Florida.
             Browse my <TextLink href="/profilo">portfolio</TextLink> to see what I&apos;ve built.
           </p>

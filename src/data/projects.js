@@ -1,3 +1,4 @@
+import logoOmniUltra from '@/images/logos/omniultra.svg'
 import logoOmniLocal from '@/images/logos/omnilocal.png'
 import logoBlueSkyRoofing from '@/images/logos/blueskyroofing.png'
 import logoBusinessLocation from '@/images/logos/businesslocation.png'
@@ -11,11 +12,53 @@ import logoGuttersPlus from '@/images/logos/guttersplus.png'
 import logoKaseyPros from '@/images/logos/kaseypros.png'
 import logoBelleairBreakers from '@/images/logos/belleair-breakers.png'
 
+// Leads the portfolio in its own section, apart from the client and side projects below.
+export const omniUltra = {
+  name: 'OmniUltra',
+  description:
+    'An agentic platform for managing your business using AI agents. It brings your locations, rankings, reviews, leads, contacts, and website together, and an AI teammate named Omni works across all of it.',
+  link: { href: 'https://www.omniultra.com/', label: 'omniultra.com' },
+  logo: logoOmniUltra,
+  // Only what omniultra.com presents as available, not its "coming soon" items
+  features: [
+    {
+      name: 'Omni, the AI teammate',
+      description:
+        'Works around the clock with specialist agents for reviews and rankings. Anything the public sees waits for your approval.',
+    },
+    {
+      name: 'Rankings everywhere',
+      description:
+        'Tracks Local Services Ads, the Local Pack, and Google Maps, with maps of where you rank across town.',
+    },
+    {
+      name: 'AI visibility',
+      description:
+        'Shows whether ChatGPT, Claude, Gemini, and Google AI Mode recommend your business.',
+    },
+    {
+      name: 'One inbox and CRM',
+      description:
+        'Calls, texts, and leads land together, with the contact and history attached.',
+    },
+    {
+      name: 'Websites by chat',
+      description:
+        'Build and edit your website by telling the assistant what you want.',
+    },
+    {
+      name: 'Mac and iPhone apps',
+      description:
+        'Ask Omni from any app on a Mac, and see new leads and reviews on your phone.',
+    },
+  ],
+}
+
 export const projects = [
   {
     name: 'OmniLocal',
     description:
-      'We help with Google Local Service Ads, Google Business Profile optimization, Local SEO, SEM/PPC, Reputation management, and Technical education.',
+      'The local marketing agency that works within OmniUltra. We help with Google Local Service Ads, Google Business Profile optimization, Local SEO, SEM/PPC, Reputation management, and Technical education.',
     link: { href: 'https://www.omnilocal.com/', label: 'omnilocal.com' },
     logo: logoOmniLocal,
   },
