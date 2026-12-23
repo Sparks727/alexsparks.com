@@ -266,7 +266,7 @@ export function Header() {
         >
           {/* Full width, with the homepage hero's side padding, so the avatar sits in the corner */}
           <div
-            className="top-[var(--header-top,theme(spacing.6))] w-full px-4 md:px-[clamp(20px,3.6vw,60px)]"
+            className="top-[var(--header-top,theme(spacing.6))] w-full px-4 sm:px-[clamp(20px,3.6vw,60px)]"
             style={{
               position: 'var(--header-inner-position)',
             }}
@@ -277,11 +277,11 @@ export function Header() {
                   <Avatar />
                 </AvatarContainer>
               </div>
-              <div className="flex flex-1 justify-end md:justify-center">
-                <MobileNavigation className="pointer-events-auto md:hidden" />
-                <DesktopNavigation className="pointer-events-auto hidden md:block" />
+              <div className="flex flex-1 justify-end lg:justify-center">
+                <MobileNavigation className="pointer-events-auto lg:hidden" />
+                <DesktopNavigation className="pointer-events-auto hidden lg:block" />
               </div>
-              <div className="hidden md:block md:flex-1" />
+              <div className="hidden lg:block lg:flex-1" />
             </div>
           </div>
         </div>

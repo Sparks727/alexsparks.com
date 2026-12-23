@@ -80,7 +80,7 @@ export default function Tools() {
     >
       <ul
         role="list"
-        className="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-3"
       >
         {technologies.map((tech) => {
           const Icon = tech.icon
