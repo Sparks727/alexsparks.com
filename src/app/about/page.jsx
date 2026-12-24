@@ -16,7 +16,7 @@ import {
 import dogImage from '@/images/photos/image-2.jpg'
 import familyImage from '@/images/photos/image-3.jpg'
 import puppyImage from '@/images/photos/image-4.jpg'
-import portraitImage from '@/images/portrait.JPG'
+import portraitImage from '@/images/portrait.jpg'
 import { OG_IMAGE, ProfilePageSchema } from '@/components/StructuredData'
 
 function SocialLink({ className, href, children, icon: Icon }) {

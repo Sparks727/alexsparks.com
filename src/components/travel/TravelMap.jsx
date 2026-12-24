@@ -8,7 +8,8 @@ import {
   visitedStateFips,
 } from '@/data/travel'
 
-const GEO_URL = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json'
+// us-atlas@3 states-10m.json, served from our own site
+const GEO_URL = '/us-states-10m.json'
 
 // Visited states glow like the laptop in the homepage hero
 const colors = {
@@ -64,29 +65,14 @@ export function TravelMap() {
                       }
                     }}
                     onMouseLeave={() => setHoveredState(null)}
+                    className="fill-[var(--fill)] outline-none transition-[fill] duration-150 ease-[ease] hover:cursor-pointer hover:fill-[var(--fill-hover)] active:fill-[var(--fill-hover)]"
+                    stroke={colors.stroke}
+                    strokeWidth={0.75}
                     style={{
-                      default: {
-                        fill: isVisited ? colors.visited : colors.unvisited,
-                        stroke: colors.stroke,
-                        strokeWidth: 0.75,
-                        outline: 'none',
-                        transition: 'fill 150ms ease',
-                      },
-                      hover: {
-                        fill: isVisited
-                          ? colors.visitedHover
-                          : colors.unvisitedHover,
-                        stroke: colors.stroke,
-                        strokeWidth: 0.75,
-                        outline: 'none',
-                        cursor: 'pointer',
-                      },
-                      pressed: {
-                        fill: isVisited
-                          ? colors.visitedHover
-                          : colors.unvisitedHover,
-                        outline: 'none',
-                      },
+                      '--fill': isVisited ? colors.visited : colors.unvisited,
+                      '--fill-hover': isVisited
+                        ? colors.visitedHover
+                        : colors.unvisitedHover,
                     }}
                   />
                 )
