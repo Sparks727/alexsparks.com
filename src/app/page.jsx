@@ -39,8 +39,8 @@ export default function Home() {
           height="max(100svh, 42rem)"
           eyebrow="Hello, I'm"
           word="Alex Sparks"
-          ctaLabel="See OmniUltra"
-          ctaHref="https://www.omniultra.com/"
+          ctaLabel="See my Profilo"
+          ctaHref="/profilo"
           note={`© ${new Date().getFullYear()} Alex Sparks`}
           social={
             <>
